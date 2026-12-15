@@ -1,0 +1,3 @@
+region,regulated,description
+CA,True,California (CAISO + other CA balancing areas)
+WEST,False,Rest of the Western Interconnection

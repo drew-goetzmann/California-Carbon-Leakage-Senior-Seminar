@@ -1,0 +1,93 @@
+# v2 robustness year: real 2022 data, scored OUT OF SAMPLE with the trade-friction scale
+# estimated on 2023 (nothing is re-estimated on 2022). Otherwise identical to
+# config/calibrated.yaml. Original header: real 2023 data for the Western grid (data/calibrated, built by
+# `python build_data.py --year 2023`). Every number here is sourced or a stated choice;
+# the made-up ones are swept instead of picked (see the paper's limitations).
+
+run_name: calibrated_2022
+
+data:
+  source: calibrated
+  dir: data/calibrated_2022
+  label: "Calibrated data (2022)"
+  # Trade-friction dial k: multiplies the published line hurdles in lines.csv
+  # (0 = frictionless, 1 = published tariffs). k* = 2.180 is the round-2 estimate on the
+  # data as fixed after the v2 review (results/2023/calibration): it
+  # reproduces 2023 physical CA net imports at phi = 0. E5 also reports k = 0, 1 and 2.
+  hurdle_scale: 2.180                # k* from 2023, held fixed for 2022 (out-of-sample test)
+
+model:
+  voll: 10000                      # $/MWh, value of lost load; must never bind
+  wheel: 0.01                      # $/MWh charge on line flows; breaks ties between flows
+  solver: HIGHS
+
+policy:
+  headline_price: 28               # $/tCO2: mean of CARB's four 2022 auction settlements ($28.45)
+  default_rate: 0.428              # tCO2/MWh, CARB default for unspecified imports
+  carb_band: [0.514, 0.642]        # 0.428 x 1.2 and x 1.5 (CARB Jan 2026 analysis)
+  reshuffle_share: 0.0
+  social_cost_of_carbon: 50        # tau_s headline; swept in E4b
+  baseline_import_attribution: exporter_flow_weighted   # weighted by flows from each region
+  # How much of the trade friction (hurdle payments) social cost counts as a real cost:
+  # all (primary: social cost = the LP objective at tau = tau_s, so the West-wide benchmark
+  # is the true optimum) | excess (only the part beyond published tariffs) | none (all
+  # transfers). E4 reports d* under all three (tables/d_star_by_friction_treatment.csv).
+  trade_friction_in_social_cost: all
+
+experiments:
+  regime_compare:
+    enabled: true
+    regimes: [none, ca_only, first_deliverer, west_wide]
+    first_deliverer_variants:
+      - {default_rate: 0.428, reshuffle_share: 0.0}
+      - {default_rate: 0.428, reshuffle_share: 1.0}
+  price_sweep:
+    enabled: true
+    prices: {start: 0, stop: 150, step: 10}
+  mer_profile:
+    enabled: true
+    delta_mw: 100
+    variants: [full, hydro_fixed]  # full re-optimization is primary
+    policies:
+      - {regime: none}
+      - {regime: first_deliverer, default_rate: 0.428, reshuffle_share: 0.0}
+  default_rate_sweep:
+    enabled: true
+    rates: {start: 0.0, stop: 1.2, step: 0.02}
+    reshuffle_shares: [0.0, 0.25, 0.5, 1.0]
+    prices: [28, 50]
+    d_star_tolerance: {basis: gap, value: 0.0446}   # 2023's measured model error (E4a), applied as is
+    tolerance_sensitivity: [0.005, 0.01, 0.02, 0.05]
+  scc_sweep:                       # E4b: d*(tau_s) and break-evens
+    enabled: true
+    scc: {start: 0, stop: 300, step: 10}
+  robustness:
+    enabled: true
+    price: 28
+    reshuffle_share: 0.0
+    factors:                       # one at a time; 1.0 = base
+      gas_price: [0.7, 1.0, 1.4]
+      coal_price: [0.8, 1.0, 1.25]
+      hydro_energy: [0.8, 1.0, 1.2]
+      ca_interties: [0.5, 1.0, 1.5]   # limits of lines into and out of California
+      trade_friction: [0, 1, 2]       # absolute k of the friction dial (base = k*)
+
+# Pre-registered calibration (fixed before any results). A target passes if
+# the 2023 value lies within the range the model spans over the reshuffle shares,
+# widened by `tolerance`. Fuel categories under `min_fuel_share` of a region's
+# generation aren't scored.
+calibration:
+  regime: first_deliverer
+  price: 28
+  default_rate: 0.428
+  reshuffle_shares: [0.0, 0.25, 0.5, 1.0]
+  import_target: eia930_physical     # scored, since nothing is estimated on 2022
+  tolerance: 0.15
+  min_fuel_share: 0.05
+
+outputs:
+  dir: runs
+  dpi: 200
+  figure_size_in: [10, 5.6]
+  dispatch_policy: {regime: first_deliverer, default_rate: 0.428, reshuffle_share: 0.0}
+  workers: auto

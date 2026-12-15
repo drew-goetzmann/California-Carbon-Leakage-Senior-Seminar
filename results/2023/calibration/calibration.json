@@ -1,0 +1,780 @@
+{
+  "passed": true,
+  "rules": {
+    "regime": "first_deliverer",
+    "price": 33,
+    "default_rate": 0.428,
+    "reshuffle_shares": [
+      0.0,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "tolerance": 0.15,
+    "min_fuel_share": 0.05,
+    "estimate": {
+      "parameter": "hurdle_scale",
+      "target": "ca_net_imports_eia930_physical",
+      "at_reshuffle_share": 0.0,
+      "bracket": [
+        0.0,
+        5.0
+      ]
+    }
+  },
+  "estimate": {
+    "k": 2.180493,
+    "imports_gwh": 40925.978231,
+    "at_bound": null,
+    "converged": false,
+    "plateaus": {
+      "k_lo": 2.180493,
+      "imports_lo_gwh": 41731.868166,
+      "k_hi": 2.180493,
+      "imports_hi_gwh": 40925.978231
+    },
+    "target_gwh": 41011.1
+  },
+  "table": [
+    {
+      "target": "CA demand-weighted price ($/MWh)",
+      "actual": 63.0,
+      "model_min": 67.109108,
+      "model_max": 73.350424,
+      "band": [
+        57.042742,
+        84.352988
+      ],
+      "pass": true,
+      "miss_share": 0.0
+    },
+    {
+      "target": "CO2, CA (kt)",
+      "actual": 42533.4,
+      "model_min": 21145.357947,
+      "model_max": 39156.252844,
+      "band": [
+        17973.554255,
+        45029.69077
+      ],
+      "pass": true,
+      "miss_share": 0.0
+    },
+    {
+      "target": "CO2, NW (kt)",
+      "actual": 37826.8,
+      "model_min": 33034.51826,
+      "model_max": 46683.738664,
+      "band": [
+        28079.340521,
+        53686.299464
+      ],
+      "pass": true,
+      "miss_share": 0.0
+    },
+    {
+      "target": "CO2, SW (kt)",
+      "actual": 141041.0,
+      "model_min": 137287.165366,
+      "model_max": 149860.583668,
+      "band": [
+        116694.090561,
+        172339.671218
+      ],
+      "pass": true,
+      "miss_share": 0.0
+    },
+    {
+      "target": "Generation, CA gas (GWh)",
+      "actual": 93518.9,
+      "model_min": 46936.274349,
+      "model_max": 93787.852839,
+      "band": [
+        39895.833197,
+        107856.030765
+      ],
+      "pass": true,
+      "miss_share": 0.0
+    },
+    {
+      "target": "Generation, CA geothermal (GWh)",
+      "actual": 11719.8,
+      "model_min": 11719.892713,
+      "model_max": 11719.892713,
+      "band": [
+        9961.908806,
+        13477.87662
+      ],
+      "pass": true,
+      "miss_share": 0.0
+    },
+    {
+      "target": "Generation, CA hydro (GWh)",
+      "actual": 31735.4,
+      "model_min": 31735.260154,
+      "model_max": 31735.260154,
+      "band": [
+        26974.971131,
+        36495.549177
+      ],
+      "pass": true,
+      "miss_share": 0.0
+    },
+    {
+      "target": "Generation, CA nuclear (GWh)",
+      "actual": 17718.4,
+      "model_min": 17718.355236,
+      "model_max": 17718.355236,
+      "band": [
+        15060.60195,
+        20376.108521
+      ],
+      "pass": true,
+      "miss_share": 0.0
+    },
+    {
+      "target": "Generation, CA solar (GWh)",
+      "actual": 45305.4,
+      "model_min": 45305.413479,
+      "model_max": 45305.413479,
+      "band": [
+        38509.601457,
+        52101.225501
+      ],
+      "pass": true,
+      "miss_share": 0.0
+    },
+    {
+      "target": "Generation, CA wind (GWh)",
+      "actual": 14454.8,
+      "model_min": 14454.781916,
+      "model_max": 14454.781916,
+      "band": [
+        12286.564629,
+        16622.999203
+      ],
+      "pass": true,
+      "miss_share": 0.0
+    },
+    {
+      "target": "Generation, NW coal (GWh)",
+      "actual": 16201.9,
+      "model_min": 13178.268857,
+      "model_max": 18560.565494,
+      "band": [
+        11201.528529,
+        21344.650318
+      ],
+      "pass": true,
+      "miss_share": 0.0
+    },
+    {
+      "target": "Generation, NW gas (GWh)",
+      "actual": 49085.4,
+      "model_min": 49261.089901,
+      "model_max": 65449.026197,
+      "band": [
+        41871.926416,
+        75266.380127
+      ],
+      "pass": true,
+      "miss_share": 0.0
+    },
+    {
+      "target": "Generation, NW hydro (GWh)",
+      "actual": 106000.5,
+      "model_min": 106000.581037,
+      "model_max": 106000.581037,
+      "band": [
+        90100.493882,
+        121900.668193
+      ],
+      "pass": true,
+      "miss_share": 0.0
+    },
+    {
+      "target": "Generation, NW wind (GWh)",
+      "actual": 21946.1,
+      "model_min": 21946.153993,
+      "model_max": 21946.153993,
+      "band": [
+        18654.230894,
+        25238.077092
+      ],
+      "pass": true,
+      "miss_share": 0.0
+    },
+    {
+      "target": "Generation, SW coal (GWh)",
+      "actual": 82508.2,
+      "model_min": 80657.292,
+      "model_max": 83083.667324,
+      "band": [
+        68558.6982,
+        95546.217422
+      ],
+      "pass": true,
+      "miss_share": 0.0
+    },
+    {
+      "target": "Generation, SW gas (GWh)",
+      "actual": 121354.0,
+      "model_min": 127674.59678,
+      "model_max": 150542.990626,
+      "band": [
+        108523.407263,
+        173124.439219
+      ],
+      "pass": true,
+      "miss_share": 0.0
+    },
+    {
+      "target": "Generation, SW nuclear (GWh)",
+      "actual": 31522.6,
+      "model_min": 31522.583,
+      "model_max": 31522.583,
+      "band": [
+        26794.19555,
+        36250.970451
+      ],
+      "pass": true,
+      "miss_share": 0.0
+    },
+    {
+      "target": "Generation, SW solar (GWh)",
+      "actual": 22022.7,
+      "model_min": 22022.729548,
+      "model_max": 22022.729548,
+      "band": [
+        18719.320116,
+        25326.13898
+      ],
+      "pass": true,
+      "miss_share": 0.0
+    },
+    {
+      "target": "Generation, SW wind (GWh)",
+      "actual": 38839.2,
+      "model_min": 38839.162535,
+      "model_max": 38839.162535,
+      "band": [
+        33013.288155,
+        44665.036916
+      ],
+      "pass": true,
+      "miss_share": 0.0
+    }
+  ],
+  "model": {
+    "0.0": {
+      "ca_net_imports_gwh": 40925.978231,
+      "ca_price_usd_per_mwh": 73.350424,
+      "co2_kt": {
+        "CA": 39156.252844,
+        "NW": 33034.51826,
+        "SW": 137287.165366
+      },
+      "generation_gwh": {
+        "CA": {
+          "biomass": 5147.4749,
+          "coal": 3485.508,
+          "gas": 93787.852839,
+          "geothermal": 11719.892713,
+          "hydro": 31735.260154,
+          "nuclear": 17718.355236,
+          "oil": 0.0,
+          "other": 1586.359832,
+          "solar": 45305.413479,
+          "wind": 14454.781916
+        },
+        "NW": {
+          "biomass": 2920.440897,
+          "coal": 13178.268857,
+          "gas": 49274.513512,
+          "geothermal": 264.580207,
+          "hydro": 106000.581037,
+          "nuclear": 8435.045088,
+          "oil": 0.0,
+          "other": 72.414321,
+          "solar": 3357.754797,
+          "wind": 21946.153993
+        },
+        "SW": {
+          "biomass": 491.849542,
+          "coal": 80657.292,
+          "gas": 127674.59678,
+          "geothermal": 4001.624064,
+          "hydro": 10175.884651,
+          "nuclear": 31522.583,
+          "oil": 0.0,
+          "other": 272.531799,
+          "solar": 22022.729548,
+          "wind": 38839.162535
+        }
+      },
+      "line_flow_gwh": {
+        "CA->NW": 0.0,
+        "NW->CA": 963.579069,
+        "CA->SW": 0.0,
+        "SW->CA": 39962.399161,
+        "NW->SW": 0.0,
+        "SW->NW": 261.256059
+      }
+    },
+    "0.25": {
+      "ca_net_imports_gwh": 62848.158702,
+      "ca_price_usd_per_mwh": 69.682907,
+      "co2_kt": {
+        "CA": 30701.472744,
+        "NW": 36279.454051,
+        "SW": 146009.748887
+      },
+      "generation_gwh": {
+        "CA": {
+          "biomass": 5147.4749,
+          "coal": 3485.508,
+          "gas": 71865.672368,
+          "geothermal": 11719.892713,
+          "hydro": 31735.260154,
+          "nuclear": 17718.355236,
+          "oil": 0.0,
+          "other": 1586.359832,
+          "solar": 45305.413479,
+          "wind": 14454.781916
+        },
+        "NW": {
+          "biomass": 2920.440897,
+          "coal": 16289.898371,
+          "gas": 49261.089901,
+          "geothermal": 264.580207,
+          "hydro": 106000.581037,
+          "nuclear": 8435.045088,
+          "oil": 0.0,
+          "other": 72.414321,
+          "solar": 3357.754797,
+          "wind": 21946.153993
+        },
+        "SW": {
+          "biomass": 491.849542,
+          "coal": 81400.501221,
+          "gas": 145755.362128,
+          "geothermal": 4001.624064,
+          "hydro": 10175.884651,
+          "nuclear": 31522.583,
+          "oil": 0.0,
+          "other": 272.531799,
+          "solar": 22022.729548,
+          "wind": 38839.162535
+        }
+      },
+      "line_flow_gwh": {
+        "CA->NW": 0.0,
+        "NW->CA": 6026.748849,
+        "CA->SW": 0.0,
+        "SW->CA": 56821.409852,
+        "NW->SW": 0.0,
+        "SW->NW": 2226.219937
+      }
+    },
+    "0.5": {
+      "ca_net_imports_gwh": 86915.243926,
+      "ca_price_usd_per_mwh": 67.584895,
+      "co2_kt": {
+        "CA": 21477.951992,
+        "NW": 46229.319533,
+        "SW": 149860.583668
+      },
+      "generation_gwh": {
+        "CA": {
+          "biomass": 5147.4749,
+          "coal": 3485.508,
+          "gas": 47798.587144,
+          "geothermal": 11719.892713,
+          "hydro": 31735.260154,
+          "nuclear": 17718.355236,
+          "oil": 0.0,
+          "other": 1586.359832,
+          "solar": 45305.413479,
+          "wind": 14454.781916
+        },
+        "NW": {
+          "biomass": 2920.440897,
+          "coal": 18560.565494,
+          "gas": 64586.713402,
+          "geothermal": 264.580207,
+          "hydro": 106000.581037,
+          "nuclear": 8435.045088,
+          "oil": 0.0,
+          "other": 72.414321,
+          "solar": 3357.754797,
+          "wind": 21946.153993
+        },
+        "SW": {
+          "biomass": 491.849542,
+          "coal": 83083.667324,
+          "gas": 150542.990626,
+          "geothermal": 4001.624064,
+          "hydro": 10175.884651,
+          "nuclear": 31522.583,
+          "oil": 0.0,
+          "other": 272.531799,
+          "solar": 22022.729548,
+          "wind": 38839.162535
+        }
+      },
+      "line_flow_gwh": {
+        "CA->NW": 0.0,
+        "NW->CA": 27066.819536,
+        "CA->SW": 0.0,
+        "SW->CA": 59848.424389,
+        "NW->SW": 0.0,
+        "SW->NW": 5670.0
+      }
+    },
+    "1.0": {
+      "ca_net_imports_gwh": 87777.556721,
+      "ca_price_usd_per_mwh": 67.109108,
+      "co2_kt": {
+        "CA": 21145.357947,
+        "NW": 46683.738664,
+        "SW": 149859.324874
+      },
+      "generation_gwh": {
+        "CA": {
+          "biomass": 5147.4749,
+          "coal": 3485.508,
+          "gas": 46936.274349,
+          "geothermal": 11719.892713,
+          "hydro": 31735.260154,
+          "nuclear": 17718.355236,
+          "oil": 0.0,
+          "other": 1586.359832,
+          "solar": 45305.413479,
+          "wind": 14454.781916
+        },
+        "NW": {
+          "biomass": 2920.440897,
+          "coal": 18560.565494,
+          "gas": 65449.026197,
+          "geothermal": 264.580207,
+          "hydro": 106000.581037,
+          "nuclear": 8435.045088,
+          "oil": 0.0,
+          "other": 72.414321,
+          "solar": 3357.754797,
+          "wind": 21946.153993
+        },
+        "SW": {
+          "biomass": 491.849542,
+          "coal": 83083.667324,
+          "gas": 150542.990626,
+          "geothermal": 4001.624064,
+          "hydro": 10175.884651,
+          "nuclear": 31522.583,
+          "oil": 0.0,
+          "other": 272.531799,
+          "solar": 22022.729548,
+          "wind": 38839.162535
+        }
+      },
+      "line_flow_gwh": {
+        "CA->NW": 0.0,
+        "NW->CA": 27929.132332,
+        "CA->SW": 0.0,
+        "SW->CA": 59848.424389,
+        "NW->SW": 0.0,
+        "SW->NW": 5670.0
+      }
+    }
+  },
+  "secondary": {
+    "ca_net_imports_eia930_physical_gwh": 41011.1,
+    "ca_net_imports_cec_adjusted_gwh": 56552.9,
+    "cec_nw_sw_split_gwh": {
+      "NW": 15925,
+      "SW": 49593
+    },
+    "model_ca_net_imports_gwh": {
+      "0.0": 40925.978231,
+      "0.25": 62848.158702,
+      "0.5": 86915.243926,
+      "1.0": 87777.556721
+    },
+    "model_line_flows_gwh": {
+      "0.0": {
+        "CA->NW": 0.0,
+        "NW->CA": 963.579069,
+        "CA->SW": 0.0,
+        "SW->CA": 39962.399161,
+        "NW->SW": 0.0,
+        "SW->NW": 261.256059
+      },
+      "0.25": {
+        "CA->NW": 0.0,
+        "NW->CA": 6026.748849,
+        "CA->SW": 0.0,
+        "SW->CA": 56821.409852,
+        "NW->SW": 0.0,
+        "SW->NW": 2226.219937
+      },
+      "0.5": {
+        "CA->NW": 0.0,
+        "NW->CA": 27066.819536,
+        "CA->SW": 0.0,
+        "SW->CA": 59848.424389,
+        "NW->SW": 0.0,
+        "SW->NW": 5670.0
+      },
+      "1.0": {
+        "CA->NW": 0.0,
+        "NW->CA": 27929.132332,
+        "CA->SW": 0.0,
+        "SW->CA": 59848.424389,
+        "NW->SW": 0.0,
+        "SW->NW": 5670.0
+      }
+    },
+    "published_hurdles_table": [
+      {
+        "target": "CA net imports (GWh)",
+        "actual": 56552.9,
+        "model_min": 72237.720922,
+        "model_max": 96590.256764,
+        "band": [
+          61402.062784,
+          111078.795278
+        ],
+        "pass": false,
+        "miss_share": 0.085746
+      },
+      {
+        "target": "CA demand-weighted price ($/MWh)",
+        "actual": 63.0,
+        "model_min": 61.471372,
+        "model_max": 70.208518,
+        "band": [
+          52.250666,
+          80.739795
+        ],
+        "pass": true,
+        "miss_share": 0.0
+      },
+      {
+        "target": "CO2, CA (kt)",
+        "actual": 42533.4,
+        "model_min": 17755.327322,
+        "model_max": 27053.317599,
+        "band": [
+          15092.028224,
+          31111.315238
+        ],
+        "pass": false,
+        "miss_share": 0.268544
+      },
+      {
+        "target": "CO2, NW (kt)",
+        "actual": 37826.8,
+        "model_min": 40156.731054,
+        "model_max": 48360.646388,
+        "band": [
+          34133.221396,
+          55614.743346
+        ],
+        "pass": true,
+        "miss_share": 0.0
+      },
+      {
+        "target": "CO2, SW (kt)",
+        "actual": 141041.0,
+        "model_min": 146786.420618,
+        "model_max": 152648.67153,
+        "band": [
+          124768.457525,
+          175545.972259
+        ],
+        "pass": true,
+        "miss_share": 0.0
+      },
+      {
+        "target": "Generation, CA gas (GWh)",
+        "actual": 93518.9,
+        "model_min": 38184.635116,
+        "model_max": 62476.110148,
+        "band": [
+          32456.939849,
+          71847.52667
+        ],
+        "pass": false,
+        "miss_share": 0.231733
+      },
+      {
+        "target": "Generation, CA geothermal (GWh)",
+        "actual": 11719.8,
+        "model_min": 11719.892713,
+        "model_max": 11719.892713,
+        "band": [
+          9961.908806,
+          13477.87662
+        ],
+        "pass": true,
+        "miss_share": 0.0
+      },
+      {
+        "target": "Generation, CA hydro (GWh)",
+        "actual": 31735.4,
+        "model_min": 31735.260154,
+        "model_max": 31735.260154,
+        "band": [
+          26974.971131,
+          36495.549177
+        ],
+        "pass": true,
+        "miss_share": 0.0
+      },
+      {
+        "target": "Generation, CA nuclear (GWh)",
+        "actual": 17718.4,
+        "model_min": 17718.355236,
+        "model_max": 17718.355236,
+        "band": [
+          15060.60195,
+          20376.108521
+        ],
+        "pass": true,
+        "miss_share": 0.0
+      },
+      {
+        "target": "Generation, CA solar (GWh)",
+        "actual": 45305.4,
+        "model_min": 45305.413479,
+        "model_max": 45305.413479,
+        "band": [
+          38509.601457,
+          52101.225501
+        ],
+        "pass": true,
+        "miss_share": 0.0
+      },
+      {
+        "target": "Generation, CA wind (GWh)",
+        "actual": 14454.8,
+        "model_min": 14454.781916,
+        "model_max": 14454.781916,
+        "band": [
+          12286.564629,
+          16622.999203
+        ],
+        "pass": true,
+        "miss_share": 0.0
+      },
+      {
+        "target": "Generation, NW coal (GWh)",
+        "actual": 16201.9,
+        "model_min": 17816.653494,
+        "model_max": 18786.445694,
+        "band": [
+          15144.15547,
+          21604.412548
+        ],
+        "pass": true,
+        "miss_share": 0.0
+      },
+      {
+        "target": "Generation, NW gas (GWh)",
+        "actual": 49085.4,
+        "model_min": 53093.842525,
+        "model_max": 67907.91243,
+        "band": [
+          45129.766146,
+          78094.099295
+        ],
+        "pass": true,
+        "miss_share": 0.0
+      },
+      {
+        "target": "Generation, NW hydro (GWh)",
+        "actual": 106000.5,
+        "model_min": 106000.581037,
+        "model_max": 106000.581037,
+        "band": [
+          90100.493882,
+          121900.668193
+        ],
+        "pass": true,
+        "miss_share": 0.0
+      },
+      {
+        "target": "Generation, NW wind (GWh)",
+        "actual": 21946.1,
+        "model_min": 21946.153993,
+        "model_max": 21946.153993,
+        "band": [
+          18654.230894,
+          25238.077092
+        ],
+        "pass": true,
+        "miss_share": 0.0
+      },
+      {
+        "target": "Generation, SW coal (GWh)",
+        "actual": 82508.2,
+        "model_min": 80657.292,
+        "model_max": 83181.055483,
+        "band": [
+          68558.6982,
+          95658.213805
+        ],
+        "pass": true,
+        "miss_share": 0.0
+      },
+      {
+        "target": "Generation, SW gas (GWh)",
+        "actual": 121354.0,
+        "model_min": 149903.718386,
+        "model_max": 156596.561266,
+        "band": [
+          127418.160628,
+          180086.045455
+        ],
+        "pass": false,
+        "miss_share": 0.049971
+      },
+      {
+        "target": "Generation, SW nuclear (GWh)",
+        "actual": 31522.6,
+        "model_min": 31522.583,
+        "model_max": 31522.583,
+        "band": [
+          26794.19555,
+          36250.970451
+        ],
+        "pass": true,
+        "miss_share": 0.0
+      },
+      {
+        "target": "Generation, SW solar (GWh)",
+        "actual": 22022.7,
+        "model_min": 22022.729548,
+        "model_max": 22022.729548,
+        "band": [
+          18719.320116,
+          25326.13898
+        ],
+        "pass": true,
+        "miss_share": 0.0
+      },
+      {
+        "target": "Generation, SW wind (GWh)",
+        "actual": 38839.2,
+        "model_min": 38839.162535,
+        "model_max": 38839.162535,
+        "band": [
+          33013.288155,
+          44665.036916
+        ],
+        "pass": true,
+        "miss_share": 0.0
+      }
+    ]
+  }
+}

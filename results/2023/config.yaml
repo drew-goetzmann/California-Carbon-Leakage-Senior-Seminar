@@ -1,0 +1,138 @@
+run_name: calibrated
+data:
+  source: calibrated
+  dir: data/calibrated
+  label: Calibrated data (2023)
+  hurdle_scale: 2.18
+model:
+  voll: 10000
+  wheel: 0.01
+  solver: HIGHS
+policy:
+  headline_price: 33
+  default_rate: 0.428
+  carb_band:
+  - 0.514
+  - 0.642
+  reshuffle_share: 0.0
+  social_cost_of_carbon: 50
+  baseline_import_attribution: exporter_flow_weighted
+  trade_friction_in_social_cost: all
+experiments:
+  regime_compare:
+    enabled: true
+    regimes:
+    - none
+    - ca_only
+    - first_deliverer
+    - west_wide
+    first_deliverer_variants:
+    - default_rate: 0.428
+      reshuffle_share: 0.0
+    - default_rate: 0.428
+      reshuffle_share: 1.0
+  price_sweep:
+    enabled: true
+    prices:
+      start: 0
+      stop: 150
+      step: 10
+  mer_profile:
+    enabled: true
+    delta_mw: 100
+    variants:
+    - full
+    - hydro_fixed
+    policies:
+    - regime: none
+    - regime: first_deliverer
+      default_rate: 0.428
+      reshuffle_share: 0.0
+  approximation_error:
+    enabled: true
+    data_dir: data/calibrated_monthly
+    price: 33
+    reshuffle_share: 0.0
+  default_rate_sweep:
+    enabled: true
+    rates:
+      start: 0.0
+      stop: 1.2
+      step: 0.02
+    reshuffle_shares:
+    - 0.0
+    - 0.25
+    - 0.5
+    - 1.0
+    prices:
+    - 33
+    - 50
+    d_star_tolerance:
+      basis: gap
+      value: model_error
+      fallback: 0.01
+    tolerance_sensitivity:
+    - 0.005
+    - 0.01
+    - 0.02
+    - 0.05
+  scc_sweep:
+    enabled: true
+    scc:
+      start: 0
+      stop: 300
+      step: 10
+  robustness:
+    enabled: true
+    price: 33
+    reshuffle_share: 0.0
+    factors:
+      gas_price:
+      - 0.7
+      - 1.0
+      - 1.4
+      coal_price:
+      - 0.8
+      - 1.0
+      - 1.25
+      hydro_energy:
+      - 0.8
+      - 1.0
+      - 1.2
+      ca_interties:
+      - 0.5
+      - 1.0
+      - 1.5
+      trade_friction:
+      - 0
+      - 1
+      - 2
+calibration:
+  regime: first_deliverer
+  price: 33
+  default_rate: 0.428
+  reshuffle_shares:
+  - 0.0
+  - 0.25
+  - 0.5
+  - 1.0
+  tolerance: 0.15
+  min_fuel_share: 0.05
+  estimate:
+    parameter: hurdle_scale
+    target: ca_net_imports_eia930_physical
+    at_reshuffle_share: 0.0
+    bracket:
+    - 0.0
+    - 5.0
+outputs:
+  dir: runs
+  dpi: 200
+  figure_size_in:
+  - 10
+  - 5.6
+  dispatch_policy:
+    regime: first_deliverer
+    default_rate: 0.428
+    reshuffle_share: 0.0
+  workers: auto

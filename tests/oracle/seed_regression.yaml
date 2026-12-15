@@ -1,0 +1,62 @@
+# Seed regression oracle (test T2). Do not edit.
+# Expected values from the original prototype model on data/stylized:
+#   lines WEST->CA 12000 MW and CA->WEST 8000 MW; carbon price 50 $/t (0 for 'none');
+#   default rate 0.428; wheel 0.01 $/MWh; voll 10000 $/MWh.
+# Units: $ and tCO2 per representative day (24 periods, weight 1); MWh per day.
+#
+# objective_usd = generation cost + carbon_price * accounted_t + wheel * (gross imports + gross exports).
+# The objective is unique, so check it tightly. Physical quantities can differ slightly if the LP
+# has alternative optima (degeneracy). If a physical check fails while the objective matches,
+# investigate rather than forcing a match.
+tolerance_objective_relative: 0.001
+tolerance_physical_relative: 0.01
+carbon_price: 50
+default_rate: 0.428
+cases:
+  - legacy_name: none
+    regime: none
+    objective_usd: 38172656.1
+    generation_cost_usd: 38170423.9
+    total_t: 731238.9
+    ca_instate_t: 75639.5
+    out_of_state_t: 655599.4
+    accounted_t: 0.0
+    gross_imports_mwh: 223217.2
+  - legacy_name: ca_only
+    regime: ca_only
+    objective_usd: 41267370.7
+    generation_cost_usd: 38377707.7
+    total_t: 738054.2
+    ca_instate_t: 57739.1
+    out_of_state_t: 680315.1
+    accounted_t: 57739.1
+    gross_imports_mwh: 270803.0
+  - legacy_name: importer_default
+    regime: first_deliverer
+    reshuffle_share: 0.0
+    objective_usd: 46730275.7
+    generation_cost_usd: 38261193.4
+    total_t: 729500.6
+    ca_instate_t: 86543.5
+    out_of_state_t: 642957.1
+    accounted_t: 169343.0
+    gross_imports_mwh: 193456.8
+  - legacy_name: importer_specified
+    regime: first_deliverer
+    reshuffle_share: 1.0
+    objective_usd: 41267370.7
+    generation_cost_usd: 38377707.7
+    total_t: 738054.2
+    ca_instate_t: 57739.1
+    out_of_state_t: 680315.1
+    accounted_t: 57739.1
+    gross_imports_mwh: 270803.0
+  - legacy_name: west_wide
+    regime: west_wide
+    objective_usd: 68685912.2
+    generation_cost_usd: 42700555.6
+    total_t: 519686.0
+    ca_instate_t: 164552.7
+    out_of_state_t: 355133.3
+    accounted_t: 519686.0
+    gross_imports_mwh: 54672.4

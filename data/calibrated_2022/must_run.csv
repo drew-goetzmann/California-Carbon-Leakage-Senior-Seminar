@@ -1,0 +1,5 @@
+region,fuel,day_block,min_mw
+CA,gas,winter,3445.8
+CA,gas,spring,2652.5
+CA,gas,summer,2904.5
+CA,gas,fall,3981.5

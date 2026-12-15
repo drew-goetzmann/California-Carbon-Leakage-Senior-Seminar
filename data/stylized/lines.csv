@@ -1,0 +1,3 @@
+from_region,to_region,limit_mw
+WEST,CA,12000
+CA,WEST,8000

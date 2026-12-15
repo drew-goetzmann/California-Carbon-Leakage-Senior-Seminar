@@ -1,0 +1,13 @@
+generator,day_block,energy_mwh_per_day
+CA hydro,winter,16878.5
+CA hydro,spring,22873.4
+CA hydro,summer,30976.0
+CA hydro,fall,21214.4
+NW hydro,winter,65045.3
+NW hydro,spring,44265.8
+NW hydro,summer,57731.4
+NW hydro,fall,64904.9
+SW hydro,winter,6302.5
+SW hydro,spring,7426.1
+SW hydro,summer,10070.6
+SW hydro,fall,7474.1

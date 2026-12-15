@@ -1,0 +1,10 @@
+cvxpy>=1.5
+highspy>=1.7
+numpy>=1.26
+pandas>=2.1
+matplotlib>=3.8
+pyyaml>=6.0
+pytest>=8.0
+streamlit>=1.38
+plotly>=5.22
+openpyxl>=3.1

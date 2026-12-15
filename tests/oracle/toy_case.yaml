@@ -1,0 +1,83 @@
+# Toy oracle (test T1; worked in MATH section 5). Hand-checked. Do not edit.
+# One period, two regions, four plants. Every expected value was also confirmed with the seed LP.
+# The test harness should build a Network from this inline data (same meaning as the CSV schemas)
+# and solve each case at carbon_price.
+
+network:
+  regions:
+    - {region: CA, regulated: true}
+    - {region: WEST, regulated: false}
+  periods:
+    - {period: 0, hour: 0, day_block: d0, weight_days: 1.0}
+  generators:   # cost and rate are given directly ($/MWh, tCO2/MWh)
+    - {name: CA gas,       region: CA,   cap_mw: 100, cost: 30.0, co2_rate: 0.4}
+    - {name: WEST hydro,   region: WEST, cap_mw: 60,  cost: 0.0,  co2_rate: 0.0}
+    - {name: WEST coal,    region: WEST, cap_mw: 40,  cost: 20.0, co2_rate: 1.0}
+    - {name: WEST old gas, region: WEST, cap_mw: 40,  cost: 36.0, co2_rate: 0.6}
+  lines:
+    - {from_region: WEST, to_region: CA,   limit_mw: 60}
+    - {from_region: CA,   to_region: WEST, limit_mw: 60}
+  load:
+    - {period: 0, region: CA,   demand_mw: 100}
+    - {period: 0, region: WEST, demand_mw: 60}
+
+model: {voll: 10000, wheel: 0.01}
+carbon_price: 50
+social_cost_of_carbon: 50
+
+tolerance:
+  mw: 0.01
+  tons: 0.01
+  usd: 0.5
+  price: 0.05        # prices are asserted only where the LP gives a unique dual
+
+# Units: MW (= MWh in this one-hour case), tCO2, $.
+# books_t = accounted emissions A for the regime.
+# social_cost_usd = generation cost + social_cost_of_carbon * total_t.
+cases:
+  - id: none
+    policy: {regime: none}
+    expect: {imports_mw: 40, ca_t: 24, west_t: 40, total_t: 64, books_t: 0,
+             generation_cost_usd: 2600, social_cost_usd: 5800,
+             dispatch_mw: {CA gas: 60, WEST hydro: 60, WEST coal: 40, WEST old gas: 0}}
+
+  - id: ca_only
+    policy: {regime: ca_only}
+    expect: {imports_mw: 60, ca_t: 16, west_t: 52, total_t: 68, books_t: 16,
+             generation_cost_usd: 2720, social_cost_usd: 6120,
+             dispatch_mw: {CA gas: 40, WEST hydro: 60, WEST coal: 40, WEST old gas: 20},
+             price_ca: 50.0, price_west: 36.0, line_dual_west_to_ca: 13.99}
+
+  - id: fd_default_0428
+    policy: {regime: first_deliverer, default_rate: 0.428, reshuffle_share: 0.0}
+    expect: {imports_mw: 40, ca_t: 24, west_t: 40, total_t: 64, books_t: 41.12,
+             generation_cost_usd: 2600, social_cost_usd: 5800,
+             dispatch_mw: {CA gas: 60, WEST hydro: 60, WEST coal: 40, WEST old gas: 0}}
+
+  - id: fd_default_1
+    policy: {regime: first_deliverer, default_rate: 1.0, reshuffle_share: 0.0}
+    expect: {imports_mw: 0, ca_t: 40, west_t: 0, total_t: 40, books_t: 40,
+             generation_cost_usd: 3000, social_cost_usd: 5000,
+             dispatch_mw: {CA gas: 100, WEST hydro: 60, WEST coal: 0, WEST old gas: 0}}
+
+  - id: fd_reshuffle
+    policy: {regime: first_deliverer, default_rate: 1.0, reshuffle_share: 1.0}
+    expect: {imports_mw: 60, ca_t: 16, west_t: 52, total_t: 68, books_t: 16,
+             generation_cost_usd: 2720, social_cost_usd: 6120,
+             dispatch_mw: {CA gas: 40, WEST hydro: 60, WEST coal: 40, WEST old gas: 20}}
+
+  - id: west_wide
+    policy: {regime: west_wide}
+    expect: {imports_mw: 0, ca_t: 40, west_t: 0, total_t: 40, books_t: 40,
+             generation_cost_usd: 3000, social_cost_usd: 5000,
+             dispatch_mw: {CA gas: 100, WEST hydro: 60, WEST coal: 0, WEST old gas: 0}}
+
+# Threshold checks for default_rate with reshuffle_share 0 (MATH section 5):
+#   d < 0.28        -> old gas is imported (leakage): imports 60, total 68
+#   0.28 < d < 0.60 -> baseline dispatch: imports 40, total 64
+#   d > 0.60        -> coal displaced, same as west_wide: imports 0, total 40
+threshold_checks:
+  - {default_rate: 0.27, expect: {imports_mw: 60, total_t: 68}}
+  - {default_rate: 0.29, expect: {imports_mw: 40, total_t: 64}}
+  - {default_rate: 0.59, expect: {imports_mw: 40, total_t: 64}}
+  - {default_rate: 0.61, expect: {imports_mw: 0,  total_t: 40}}

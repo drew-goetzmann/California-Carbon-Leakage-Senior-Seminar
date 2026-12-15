@@ -1,0 +1,75 @@
+{
+  "year": 2022,
+  "ca_net_imports_gwh": {
+    "target": 74479.3,
+    "how": "CEC net imports, minus 2023 generation of out-of-state plants inside California BAs (the model counts them as CA plants), plus California plants in other BAs",
+    "cec_reported": {
+      "in_state_gwh": 203257,
+      "net_imports_gwh": 83962,
+      "nw_imports_gwh": 34180,
+      "sw_imports_gwh": 49782,
+      "total_gwh": 287220,
+      "source": "CEC, 2022 Total System Electric Generation (energy.ca.gov)"
+    },
+    "out_of_state_plants_in_ca_bas_gwh": 12843.6,
+    "ca_plants_in_other_bas_gwh": 3360.9,
+    "eia930_physical_gwh": 65924.1
+  },
+  "ca_demand_gwh_eia930": 273882.0,
+  "ca_price_usd_per_mwh": {
+    "usd_per_mwh": 90.0,
+    "source": "CAISO DMM, 2022 Annual Report on Market Issues and Performance, p. 16: day-ahead prices averaged $90/MWh (load-weighted)"
+  },
+  "co2_kt_by_region_egrid": {
+    "CA": 46868.3,
+    "NW": 32375.0,
+    "SW": 151622.6
+  },
+  "generation_gwh_by_region_fuel_egrid": {
+    "CA": {
+      "biomass": 5532.8,
+      "coal": 5890.1,
+      "gas": 95219.8,
+      "geothermal": 11551.5,
+      "hydro": 16947.1,
+      "nuclear": 17593.3,
+      "oil": 67.3,
+      "other": 1607.3,
+      "solar": 43632.6,
+      "wind": 15084.8
+    },
+    "NW": {
+      "biomass": 3131.4,
+      "coal": 15676.5,
+      "gas": 38480.9,
+      "geothermal": 270.3,
+      "hydro": 129438.0,
+      "nuclear": 9851.5,
+      "oil": 1.6,
+      "other": 50.5,
+      "solar": 2256.3,
+      "wind": 21025.8
+    },
+    "SW": {
+      "biomass": 512.8,
+      "coal": 97840.1,
+      "gas": 108557.4,
+      "geothermal": 4000.9,
+      "hydro": 9491.6,
+      "nuclear": 31942.8,
+      "oil": 116.0,
+      "other": 327.9,
+      "solar": 18392.6,
+      "wind": 40355.2
+    }
+  },
+  "carbon_price_usd_per_t": {
+    "value": 28,
+    "auctions": {
+      "2022-02": 29.15,
+      "2022-05": 30.85,
+      "2022-08": 27.0,
+      "2022-11": 26.8
+    }
+  }
+}

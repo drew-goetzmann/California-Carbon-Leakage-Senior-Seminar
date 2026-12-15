@@ -1,0 +1,7 @@
+from_region,to_region,limit_mw,hurdle_usd_mwh
+CA,NW,2585.0,9.888
+NW,CA,7961.0,7.679
+CA,SW,2809.0,8.99
+SW,CA,7232.0,6.33
+NW,SW,2950.0,6.703
+SW,NW,2446.0,6.483

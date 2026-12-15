@@ -1,0 +1,25 @@
+{
+  "data_dir": "data/calibrated_2022",
+  "data_source": "calibrated",
+  "data_label": "Calibrated data (2022)",
+  "regions": [
+    "CA",
+    "NW",
+    "SW"
+  ],
+  "regulated_region": "CA",
+  "n_generators": 78,
+  "n_periods": 96,
+  "sha256": {
+    "regions.csv": "b456ab7344306e571fbc3693035e4d0d6171fbcb430ba067eb953d15294ed8f9",
+    "generators.csv": "9aa0c14e7fd021d46a614566ede9b5b778d1222460b47aa9df7a13367c434bf1",
+    "fuels.csv": "4b078452f3762f60968ccf07a2f540188407ded0912643a923d07baf876bd944",
+    "lines.csv": "5e01597d05af5858840f11591da35a05078ffd2c71a430c12ebdb4cb37125568",
+    "periods.csv": "68d2f435a62bf6b02aba38e164c006145ad79a085c22f3dd93f9e0b7b738fcca",
+    "load.csv": "22f536c03a79e2fac86c4c96562534ed29a91deba6e857fc8466e307dcfdae7f",
+    "profiles.csv": "9d38f7b3d77e5278b1de1f94288ce4f4494b089ac96e0e98ce749cbf1f0af203",
+    "budgets.csv": "18be903c230b5e6e40c1f574b321c6139e60391262e44586b58c3d63deae4f10",
+    "fuel_prices.csv": "d4444adb0e0b99d77f31a51c4927eb2155370f6599c641c7aad2b39528f3ab00",
+    "must_run.csv": "29dbb11a804490e5034a2f2a3c70db00fa2d48997eb023f0a118b64fbf7fb91f"
+  }
+}

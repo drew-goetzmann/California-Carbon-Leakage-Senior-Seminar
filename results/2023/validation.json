@@ -1,0 +1,173 @@
+{
+  "T3_complementary_slackness": {
+    "ok": true,
+    "by_policy": {
+      "none": {
+        "explained": 288,
+        "n": 288,
+        "by_reason": {
+          "marginal unit": 240,
+          "uncongested line": 48
+        },
+        "unexplained": []
+      },
+      "ca_only": {
+        "explained": 288,
+        "n": 288,
+        "by_reason": {
+          "marginal unit": 266,
+          "uncongested line": 22
+        },
+        "unexplained": []
+      },
+      "first_deliverer_d0p428_phi0": {
+        "explained": 288,
+        "n": 288,
+        "by_reason": {
+          "marginal unit": 237,
+          "uncongested line": 51
+        },
+        "unexplained": []
+      },
+      "first_deliverer_d0p428_phi1": {
+        "explained": 288,
+        "n": 288,
+        "by_reason": {
+          "marginal unit": 268,
+          "uncongested line": 20
+        },
+        "unexplained": []
+      },
+      "west_wide": {
+        "explained": 288,
+        "n": 288,
+        "by_reason": {
+          "marginal unit": 238,
+          "uncongested line": 50
+        },
+        "unexplained": []
+      }
+    }
+  },
+  "T4_cap_price_duality": {
+    "ok": true,
+    "cases": [
+      {
+        "tau": 33.0,
+        "books_t": 176798907.187258,
+        "cap_dual": 28.981245,
+        "interval": [
+          28.98175,
+          34.303162
+        ],
+        "ok": true,
+        "same_dispatch": true
+      },
+      {
+        "tau": 33.0,
+        "books_t": 56751909.352074,
+        "cap_dual": 33.083076,
+        "interval": [
+          32.647522,
+          33.082581
+        ],
+        "ok": true,
+        "same_dispatch": true
+      }
+    ]
+  },
+  "T5_reshuffling_neutrality": {
+    "condition_holds": true,
+    "min_cover_mw": 9179.10078,
+    "cases": [
+      {
+        "d": 0.0,
+        "objective_gap_rel": 0.0,
+        "total_gap_rel": 0.0,
+        "imports_gap_rel": 0.0,
+        "books_gap_t": 0.0
+      },
+      {
+        "d": 0.428,
+        "objective_gap_rel": 0.0,
+        "total_gap_rel": 0.0,
+        "imports_gap_rel": 0.0,
+        "books_gap_t": 0.0
+      },
+      {
+        "d": 1.0,
+        "objective_gap_rel": 0.0,
+        "total_gap_rel": 0.0,
+        "imports_gap_rel": 0.0,
+        "books_gap_t": 0.0
+      },
+      {
+        "d": 2.0,
+        "objective_gap_rel": 0.0,
+        "total_gap_rel": 0.0,
+        "imports_gap_rel": 0.0,
+        "books_gap_t": 0.0
+      }
+    ],
+    "ok": true,
+    "applicable": true
+  },
+  "T6_nesting": {
+    "cases": [
+      {
+        "d": 0.2,
+        "phi": 0.0,
+        "legacy": "importer_default",
+        "objective_gap_rel": 0.0,
+        "books_gap_t": 0.0,
+        "total_gap_t": 0.0
+      },
+      {
+        "d": 0.2,
+        "phi": 1.0,
+        "legacy": "importer_specified",
+        "objective_gap_rel": 0.0,
+        "books_gap_t": 0.0,
+        "total_gap_t": 0.0
+      },
+      {
+        "d": 0.428,
+        "phi": 0.0,
+        "legacy": "importer_default",
+        "objective_gap_rel": 0.0,
+        "books_gap_t": 0.0,
+        "total_gap_t": 0.0
+      },
+      {
+        "d": 0.428,
+        "phi": 1.0,
+        "legacy": "importer_specified",
+        "objective_gap_rel": 0.0,
+        "books_gap_t": 0.0,
+        "total_gap_t": 0.0
+      },
+      {
+        "d": 0.8,
+        "phi": 0.0,
+        "legacy": "importer_default",
+        "objective_gap_rel": 0.0,
+        "books_gap_t": 0.0,
+        "total_gap_t": 0.0
+      },
+      {
+        "d": 0.8,
+        "phi": 1.0,
+        "legacy": "importer_specified",
+        "objective_gap_rel": 0.0,
+        "books_gap_t": 0.0,
+        "total_gap_t": 0.0
+      }
+    ],
+    "ok": true
+  },
+  "T7_no_unserved_load": {
+    "ok": true,
+    "note": "solve() raises UnservedLoad on any shed; MER perturbations that would shed are reported as NaN"
+  },
+  "all_ok": true
+}

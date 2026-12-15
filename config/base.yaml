@@ -1,0 +1,61 @@
+# Base configuration for v1 (stylized data).
+# Copy this file to make a new scenario. Every knob lives here, not in code.
+
+run_name: base
+
+data:
+  source: stylized                 # stylized | calibrated (v2)
+  dir: data/stylized
+  label: "Stylized data, illustrative only"
+
+model:
+  voll: 10000                      # $/MWh, value of lost load; must never bind
+  wheel: 0.01                      # $/MWh charge on line flows; breaks ties between flows
+  solver: HIGHS
+
+policy:
+  headline_price: 50               # $/tCO2, carbon price tau used in headline results
+  default_rate: 0.428              # tCO2/MWh, CARB default for unspecified imports
+  carb_band: [0.514, 0.642]        # 0.428 x 1.2 and x 1.5 (CARB Jan 2026 analysis)
+  reshuffle_share: 0.0             # phi, the share of each out-of-state plant's output importers may claim
+  social_cost_of_carbon: null      # tau_s used to score outcomes; null means use the carbon price
+  baseline_import_attribution: exporter_average   # convention for "claimed" reductions
+
+experiments:
+  regime_compare:
+    enabled: true
+    regimes: [none, ca_only, first_deliverer, west_wide]
+    first_deliverer_variants:      # each is reported as its own row
+      - {default_rate: 0.428, reshuffle_share: 0.0}
+      - {default_rate: 0.428, reshuffle_share: 1.0}
+  price_sweep:
+    enabled: true
+    prices: {start: 0, stop: 150, step: 5}
+  mer_profile:
+    enabled: true
+    delta_mw: 100
+    policies:
+      - {regime: none}
+      - {regime: first_deliverer, default_rate: 0.428, reshuffle_share: 0.0}
+  default_rate_sweep:
+    enabled: true
+    rates: {start: 0.0, stop: 1.2, step: 0.02}
+    reshuffle_shares: [0.0, 0.25, 0.5, 1.0]
+    prices: [25, 50]
+    d_star_tolerance: 0.001        # relative; grid points within 0.1% of the minimum count toward the d* interval
+  robustness:
+    enabled: true
+    price: 50
+    reshuffle_share: 0.0
+    factors:                       # one at a time; 1.0 = base
+      gas_price: [0.7, 1.0, 1.4]       # scales fuel_price where fuel == gas
+      coal_price: [0.8, 1.0, 1.25]     # scales fuel_price where fuel == coal
+      hydro_energy: [0.8, 1.0, 1.2]    # scales energy_mwh_per_day
+      line_capacity: [0.5, 1.0, 1.5]   # scales every line limit
+
+outputs:
+  dir: runs
+  dpi: 200
+  figure_size_in: [10, 5.6]        # 16:9-friendly
+  dispatch_policy: {regime: first_deliverer, default_rate: 0.428, reshuffle_share: 0.0}   # F6, at the headline price
+  workers: auto                    # processes for E4/E5 sweeps; auto = up to 8, 1 = serial

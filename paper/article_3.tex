@@ -1,0 +1,576 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Stylish Article
+% LaTeX Template
+% Version 2.0 (13/4/14)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Mathias Legrand (legrand.mathias@gmail.com)
+%
+% License:
+% CC BY-NC-SA 3.0 (http://creativecommons.org/licenses/by-nc-sa/3.0/)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[fleqn,10pt]{SelfArx} % Document font size and equations flushed left
+
+\usepackage{amsthm} % Formal statements in Appendix B
+
+\newtheorem{result}{Result}
+
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\CA}{\mathrm{CA}}
+
+% Gray placeholder text for parts not yet written. Delete each \plan{} once it is filled in.
+\newcommand{\plan}[1]{{\color{gray}\itshape [#1]}}
+
+%----------------------------------------------------------------------------------------
+%	COLUMNS
+%----------------------------------------------------------------------------------------
+
+\setlength{\columnsep}{0.55cm} % Distance between the two columns of text
+\setlength{\fboxrule}{0.75pt} % Width of the border around the abstract
+
+%----------------------------------------------------------------------------------------
+%	COLORS
+%----------------------------------------------------------------------------------------
+
+\definecolor{color1}{RGB}{0,0,90} % Color of the article title and sections
+\definecolor{color2}{RGB}{0,20,20} % Color of the boxes behind the abstract and headings
+
+%----------------------------------------------------------------------------------------
+%	HYPERLINKS
+%----------------------------------------------------------------------------------------
+
+\usepackage{hyperref} % Required for hyperlinks
+\hypersetup{hidelinks,colorlinks,breaklinks=true,urlcolor=color2,citecolor=color1,linkcolor=color1,bookmarksopen=false,pdftitle={What Should California Charge for Power It Can't Trace?},pdfauthor={Drew Goetzmann}}
+
+%----------------------------------------------------------------------------------------
+%	ARTICLE INFORMATION
+%----------------------------------------------------------------------------------------
+
+\JournalInfo{Math 514 Final Project, Hamilton College, December 2026} % Journal information
+\Archive{Notes for the class} % Additional notes (e.g. copyright, DOI, review/research article)
+
+\PaperTitle{What Should California Charge for Power It Can't Trace?} % Article title
+
+\Authors{Drew Goetzmann} % Authors
+\affiliation{\textit{Hamilton College}} % Author affiliation
+
+\Keywords{Linear programming --- Duality --- Electricity markets --- Carbon pricing --- Carbon leakage} % Keywords - if you don't want any simply remove all the text between the curly brackets
+\newcommand{\keywordname}{Keywords} % Defines the keywords heading name
+
+%----------------------------------------------------------------------------------------
+%	ABSTRACT
+%----------------------------------------------------------------------------------------
+
+\Abstract{California charges importers for the carbon in the electricity they bring into the state. When an import can't be traced to a specific power plant, the state assumes it emitted 0.428 tons of CO$_2$ per MWh, a number California's own regulators recently said is probably too low. In this project I asked what that default rate should be, and what problems no default rate can fix. Starting from Chen, Liu and Hobbs's equilibrium model of California's electricity market, I reduced the market to a single linear program of the Western U.S.\ grid, in which each carbon policy only changes which tons California counts, and fit it to real 2023 data. Three things came out of it. Charging only California's own plants makes total emissions go up (112\% leakage). Whether 0.428 is right depends on how much a ton of CO$_2$ damage is worth: at \$50 a ton it's about right, but at the EPA's 2023 estimate of about \$190 the best rate is 0.50 to 0.64. And either way, the default rate matters much less than reshuffling, where importers relabel clean power on paper. On 2023 data, reshuffling adds about 30 times more CO$_2$ than raising the default rate removes.}
+
+%----------------------------------------------------------------------------------------
+
+\begin{document}
+
+\flushbottom % Makes all text pages the same height
+
+\maketitle % Print the title and abstract box
+
+\tableofcontents % Print the contents section
+
+\thispagestyle{empty} % Removes page numbering from the first page
+
+%----------------------------------------------------------------------------------------
+%	ARTICLE CONTENTS
+%----------------------------------------------------------------------------------------
+
+\section{Introduction}
+\label{sec:intro}
+
+Picture a restaurant that promises ``only free-range eggs.'' It buys every free-range egg in town, so the other restaurants end up with the regular ones. Its menu looks better, but not a single chicken lives any differently. California's carbon rules for electricity have the same problem, and this paper is about one number at the center of those rules.
+
+California has put a price on carbon from electricity since 2013, through the program now called Cap-and-Invest \cite{icap2025}. In 2023, an allowance to emit one ton of CO$_2$ sold for about \$33 \cite{carb2023auction}. The catch is that California can only regulate power plants inside its borders, and a good share of its electricity comes from other states: about 41~TWh in 2023, roughly 15\% of what the state used \cite{eia930}. If imported power were exempt, California's plants would just be replaced by uncharged plants in Arizona or Utah.
+
+So California charges the \emph{first deliverer}, whoever brings the power into the state. If the power can be traced to a specific plant (a \emph{specified} import), the importer pays that plant's emission rate. If it can't (an \emph{unspecified} import), the importer pays a \emph{default rate} of $d = 0.428$ tons of CO$_2$ per MWh, roughly what a gas plant emits. In January 2026, the California Air Resources Board (CARB) looked at this number again. Its staff concluded that the real emission rate of these imports is probably 20--50\% higher, and CARB kept 0.428 anyway \cite{carb2026appb,carb2026mrr}.
+
+That is the question I set out to answer. Is 0.428 the right number? Is there a right number at all? And what can't any number fix?
+
+Two effects make this harder than it sounds. The first is \emph{leakage}. If only California's plants pay for carbon, production moves across the border, and the cut in California's emissions shows up as an increase somewhere else \cite{fowlie2009,chen2011}. The second is \emph{reshuffling}, which is the egg problem. Importers can sign contracts with existing clean plants, like hydro dams in the Northwest, and report those as their imports, while the dirtier plants keep running for someone else \cite{bushnell2014}.
+
+My approach comes from the paper this project started from, by Chen, Liu and Hobbs \cite{chen2011}. They model every player in the market as solving its own optimization problem, and then show that the market as a whole ends up solving one big optimization problem. I took that idea and boiled the market down to a single linear program (LP) of the Western U.S.\ grid. Then I added the default rate and a dial for reshuffling, and fit the model to real 2023 data. In this setup every carbon policy is the same LP with a different term for the tons California counts, so comparing policies just means re-solving the LP.
+
+Here is what I found.
+\begin{enumerate}[noitemsep]
+\item \textbf{Leakage is real.} Charging only California's plants makes California's books show a 22.8 million ton (Mt) cut per year, while total Western emissions actually go up by 2.8~Mt.
+\item \textbf{Whether 0.428 is right depends on what a ton of CO$_2$ damage is worth.} At \$50 a ton, the best rate is 0.40 and 0.428 is just as good. At the EPA's 2023 estimate of about \$190 a ton \cite{epa2023scc}, the best rate rises to 0.50 on 2023 data and 0.64 on 2022 data, the direction CARB's staff suggested.
+\item \textbf{Either way, reshuffling matters much more.} Raising the default rate by 20--50\% cuts about 0.25~Mt a year. Letting importers relabel half of the clean power adds about 8~Mt a year.
+\end{enumerate}
+
+Sections~\ref{sec:background}--\ref{sec:results} are the main paper: background, the model, what the math says, a small example you can do by hand, the data, and the results. Section~\ref{sec:changed} covers how the answer changed along the way, Section~\ref{sec:built} explains how I built this and what Claude did, and Section~\ref{sec:conclusion} covers limitations. The appendices hold the full model, formal statements of the results, and extra tables and figures.
+
+%------------------------------------------------
+
+\section{Background}
+\label{sec:background}
+
+\subsection{The optimization I use}
+\label{sec:lp-facts}
+
+Everything here uses tools from this course \cite{chong2013,bertsimas1997,boyd2004}. Three ideas do most of the work.
+
+\paragraph{Shadow prices.} Every constraint in an LP has a dual variable, which tells you how much the optimal cost would change if you loosened that constraint by one unit. In a model of a power grid, the most important constraint says supply equals demand in each region and hour. Its dual is the cost of serving one more MWh there, and in a competitive market that is the price of electricity. So solving the LP gives you electricity prices for free.
+
+\paragraph{Complementary slackness.} If a constraint has slack, its dual is zero, and if a variable is positive, its reduced cost is zero. For power plants this turns out to be the merit order: plants cheaper than the price run at full capacity, the plant at the price is the one running part-way (the \emph{marginal} plant), and plants more expensive than the price stay off.
+
+\paragraph{Re-solving across a parameter.} Some numbers in the model are policy choices, like the default rate. I treat them as parameters and re-solve the LP over a grid of values. The optimal corner of an LP only changes at a few breakpoints as a cost coefficient moves, so results like total emissions come out as step functions of the parameter.
+
+\subsection{How California charges for imported power}
+\label{sec:policy}
+
+A little background on electricity. Power has to be produced the moment it's used, so in every hour supply must equal demand in every region, up to what the transmission lines between regions can carry. Each power plant has a cost per MWh, mostly fuel, and an emission rate: about 1 ton of CO$_2$ per MWh for coal, roughly 0.35 to 0.6 for gas, and zero for hydro, nuclear, wind and solar. A carbon price of $\tau$ dollars per ton adds $\tau$ times a plant's emission rate to its cost.
+
+Under California's rule, its own plants pay for their emissions, specified imports pay their plant's rate, and unspecified imports pay $d$. To capture how easily importers can claim clean plants, I use one number, the \emph{reshuffling share} $\varphi$ between 0 and 1. Importers can claim up to a fraction $\varphi$ of any out-of-state plant's output. At $\varphi = 0$ every import pays $d$. At $\varphi = 1$ importers can attach all of their imports to clean plants, as long as there is enough clean output to go around. CARB has rules against ``resource shuffling,'' but there is no public data on how well they work, so I treat $\varphi$ as a scenario instead of guessing it.
+
+For leakage and reshuffling I use the definitions from Chen, Liu and Hobbs \cite[\S4.2.3]{chen2011}, both measured against no policy:
+\[
+\text{leakage} = 1 - \frac{\text{real drop in total emissions}}{\text{drop in emissions California counts}},
+\]
+\[
+\text{reshuffling} = 1 - \frac{\text{real drop in out-of-state emissions}}{\text{drop California attributes to imports}}.
+\]
+Leakage over 100\% means total emissions went up.
+
+\subsection{The paper I started from}
+\label{sec:clh}
+
+Chen, Liu and Hobbs \cite{chen2011}\footnote{Section, table and page references are to the authors' 2009 manuscript version; the published article may differ in minor wording.} compare three ways California could regulate emissions from electricity: charge the power plants, charge the utilities that buy power for customers, or charge whoever first sells power into the state. California picked the third, which became the first-deliverer rule. They write down each player's optimization problem (generators maximizing profit, utilities, the grid operator) and link them through a market for emission allowances. Two of their results matter here. First, all three designs end up with the same production, emissions and prices. Second, the market outcome is the solution of a single problem that maximizes total welfare (their \S3.2). In their three-zone example, 85\% of the cut leaks and 100\% of the cleanup of imports is reshuffling. Their model assumes every import can be traced to a plant, so the default rate barely comes up. That is the gap this project fills.
+
+%------------------------------------------------
+
+\section{From Their Model to Mine}
+\label{sec:model}
+
+Most of the work in this project went into turning the Chen--Liu--Hobbs model into something I could run on real data that answers the default-rate question. Their model has demand curves, contracts between specific buyers and sellers, quadratic costs, and a separate set of optimality conditions for every player. I made four simplifications:
+\begin{itemize}[noitemsep]
+\item \textbf{Fixed demand.} Each region's hourly demand comes straight from data instead of a demand curve.
+\item \textbf{Three regions.} California, the Northwest and the Southwest, with power flowing between them, instead of contracts on a detailed network.
+\item \textbf{Linear costs.} Each plant has a constant cost per MWh up to its capacity, instead of a quadratic cost.
+\item \textbf{One LP.} Using their own result that the market outcome solves one optimization problem, I skip the equilibrium system and solve that problem directly.
+\end{itemize}
+Then I added the two things their model doesn't have: the default rate $d$, as a charge on unspecified imports, and the reshuffling share $\varphi$.
+
+\paragraph{The LP.} In words, the model chooses how much each plant produces and how much power flows on each line, every hour, to meet demand as cheaply as possible, plus the carbon price on whatever tons California counts:
+\begin{equation}
+\min_{p,\,f\,\ge\,0} \ \sum_t w_t \Big[ \sum_g c_g\, p_{gt} + \sum_\ell h_\ell\, f_{\ell t} \Big] + \tau A
+\label{eq:lp}
+\end{equation}
+subject to supply equaling demand in each region and hour, each plant staying under its capacity, and each line staying under its limit. Here $p_{gt}$ is plant $g$'s output in hour $t$, $f_{\ell t}$ is the flow on line $\ell$, $c_g$ is the plant's cost per MWh, $h_\ell$ is a charge for moving power between regions (Section~\ref{sec:data}), and $w_t$ is the number of days each representative hour stands for. The real model also has water budgets for hydro dams and a minimum amount of California gas that has to keep running. Appendix~\ref{app:model} has the full version.
+
+\paragraph{Policies only change $A$.} Each policy is just a different formula for $A$, the tons California counts:
+\begin{itemize}[noitemsep]
+\item \textbf{No policy:} $A = 0$.
+\item \textbf{California plants only:} $A$ is the emissions of California's plants.
+\item \textbf{First deliverer} (today's rule): California's plants plus its imports. Each MWh of imports is either claimed from an out-of-state plant (charged that plant's rate, and at most $\varphi$ of the plant's output can be claimed) or left unspecified (charged $d$).
+\item \textbf{West-wide price:} every plant's emissions. This is the ideal benchmark.
+\end{itemize}
+For first deliverer, with $e_g$ the emission rate of plant $g$, $x_{gt}$ the imports claimed from out-of-state plant $g$, and $u_t$ the unspecified imports,
+\begin{equation}
+A = \sum_t w_t \Big[ \sum_{g\in\CA} e_g\, p_{gt} + \sum_{g\notin\CA} e_g\, x_{gt} + d\, u_t \Big],
+\label{eq:fd}
+\end{equation}
+where $\sum_g x_{gt} + u_t$ must equal the imports in hour $t$, and $x_{gt} \le \varphi\, p_{gt}$. The nice thing about this setup is that $d$ and $\varphi$ only appear in $A$, so every policy question becomes a question about how the LP's answer moves when two numbers change.
+
+\paragraph{Choosing $d$.} CARB picks $d$, the market responds by solving the LP, and I score the response by what it costs and what it emits. With $C(d)$ the cost of the resulting dispatch and $E(d)$ the real emissions across the whole West, the \emph{social cost} is
+\begin{equation}
+SC(d) = C(d) + \tau_s\, E(d).
+\label{eq:sc}
+\end{equation}
+There are two carbon prices here, and they are different things. The market responds to $\tau$, the price California actually charges (\$33 a ton in 2023). I judge the outcome with $\tau_s$, how much damage a ton of CO$_2$ really does. That second number is hotly debated, so I don't pick one: I try every value from \$0 to \$300 a ton, including \$50 and the EPA's 2023 estimate of about \$190 \cite{epa2023scc}.
+
+Choosing $d$ is technically an optimization on top of an optimization (a bilevel program): minimize $SC(d)$, where the dispatch is whatever solves the LP at that $d$. Since $d$ is a single number, I solve it the simple way: solve the LP for $d$ from 0 to 1.2 in steps of 0.02, plus 0.428 and CARB staff's two proposed values (0.514 and 0.642), and keep the best one, which I call $d^\star$. To measure how much a policy accomplishes, I use the \emph{gap closed}: the share of the improvement from ``California plants only'' to ``West-wide price'' that the policy recovers.
+
+%------------------------------------------------
+
+\section{What the Math Says}
+\label{sec:theory}
+
+Five properties of the model explain most of the results. None of them are my own theorems. They come from LP duality or from Chen, Liu and Hobbs, and I won't prove them here. What I did do was check that each one holds in my model, mostly with automated tests that run every time the model runs, including on the 2023 and 2022 data. Appendix~\ref{app:results} states them formally.
+
+\paragraph{Takeaway 1: Prices are duals.} The dual of each supply-equals-demand constraint is the electricity price in that region and hour, and complementary slackness gives the merit order. The same logic applies to power lines. Power flows from one region to another only if the price difference covers the cost of moving it: the trade charge $h_\ell$, plus, for imports into California, the carbon charge $\tau d$. So the import charge works like a toll on the line, just like the trade charge. \emph{How I checked it:} a test confirms these conditions for every plant, line and hour.
+
+\paragraph{Takeaway 2: A cap works like a price.} California actually sets a cap on emissions and lets an auction find the price. LP duality says a cap gives the same outcome as charging a price equal to the cap's dual variable, which is why I can plug in the 2023 auction price directly. Sometimes a whole range of prices supports the same cap, which Chen, Liu and Hobbs also found \cite[App.~B]{chen2011}. \emph{How I checked it:} a test sets a cap equal to the emissions under a given price, solves the capped version, and confirms its dual falls in the range of prices that give the same dispatch.
+
+\paragraph{Takeaway 3: With free reshuffling, the default rate stops mattering.} If $\varphi = 1$ and there is enough clean out-of-state power to cover the imports, importers just claim the clean plants and nobody ever pays $d$. The outcome is then the same as charging only California's plants, whatever $d$ is. This is the ``what no default rate can fix'' result. \emph{How I checked it:} a test re-solves at several values of $d$ with $\varphi = 1$ and gets the same outcome every time. In the 2023 results, the best default rate closes 0\% of the gap at $\varphi = 1$.
+
+\paragraph{Takeaway 4: The right default rate is the emission rate of the marginal import.} Within one hour, the default rate makes the same import decisions a West-wide carbon price would, for any costs, only if $d$ equals the emission rate of the out-of-state plants that would actually ramp up to serve one more MWh of imports. I'll call that the marginal emission rate $m_t$. If $d$ is lower, California takes in too much dirty power. If it's higher, California turns away clean power. The key word is \emph{marginal}: it's the plant that responds, not the region's average \cite{silerevans2012}. With one flat rate for every hour, this suggests $d^\star$ should be close to the import-weighted average of $m_t$. \emph{How I checked it:} the example in Section~\ref{sec:toy} shows it by hand, and on the 2023 data the marginal rate is 0.425 while the best rate the model finds is 0.40.
+
+\paragraph{Takeaway 5: The carbon value only decides between fixed options.} The damage value $\tau_s$ never enters the LP; it's only used to score outcomes. So for each $d$, the dispatch stays the same, and social cost is a straight line in $\tau_s$. The best social cost is the lowest of those lines, and as $\tau_s$ goes up, the best choice can only move toward rates with lower emissions. \emph{How I used it:} this let me find the best rate for every carbon value from \$0 to \$300 from a single sweep over $d$, and it gives the break-even values in Section~\ref{sec:results} directly.
+
+%------------------------------------------------
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/V2_toy_default_rate.png}
+\caption{The small example from Section~\ref{sec:toy}. Each line is what one more MWh from that source costs California, including carbon charges, as the default rate $d$ changes. California imports whatever is cheaper than its own gas, so the values $d = 0.28$ and $d = 0.60$ split the policy into three regimes. Today's 0.428 is in the middle one, where coal still gets imported.}
+\label{fig:toy}
+\end{figure*}
+
+\section{A Small Example by Hand}
+\label{sec:toy}
+
+Before the real data, here's a version small enough to solve by hand. It's one hour and two regions. California needs 100~MW and has one gas plant (100~MW, \$30 per MWh, 0.4 tons per MWh). The rest of the West needs 60~MW and has three plants: hydro (60~MW, free, no emissions), coal (40~MW, \$20, 1.0 tons) and an old gas plant (40~MW, \$36, 0.6 tons). Lines can carry 60~MW each way, and carbon costs \$50 a ton.
+
+\begin{table}[hbt]
+\caption{The small example at \$50 a ton: imports (MW), emissions (tons) and social cost (\$).}
+\label{tab:toy}
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Policy & Imp. & CA & West & Total & $SC$ \\
+\midrule
+No policy & 40 & 24 & 40 & 64 & 5{,}800 \\
+CA plants only & 60 & 16 & 52 & 68 & 6{,}120 \\
+FD, $d = 0.428$, $\varphi = 0$ & 40 & 24 & 40 & 64 & 5{,}800 \\
+FD, $d = 1$, $\varphi = 0$ & 0 & 40 & 0 & 40 & 5{,}000 \\
+FD, $d = 1$, $\varphi = 1$ & 60 & 16 & 52 & 68 & 6{,}120 \\
+West-wide price & 0 & 40 & 0 & 40 & 5{,}000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Leakage.} With no policy, the West runs hydro and coal flat out and sends 40~MW of coal power to California. If only California's plant is charged, California gas now costs $30 + 50(0.4) = \$50$ per MWh, so importing the old gas plant's power at \$36 starts to make sense too. California's emissions drop from 24 to 16 tons, but the West's rise from 40 to 52. Total emissions go up by 4 tons, so leakage is 150\% (Table~\ref{tab:toy}).
+
+\textbf{Prices.} In that same case, California's price is \$50 (its gas plant is marginal), the West's price is \$36 (the old gas plant is marginal), and the line between them is full. The line's dual is the price gap, about \$14, which is what one more MW of line capacity would be worth.
+
+\textbf{The default rate.} Under today's rule with no reshuffling, importing old-gas power costs $36 + 50d$ and importing coal power costs $20 + 50d$, compared to \$50 for California's own gas (Figure~\ref{fig:toy}). The old gas gets imported when $d < 0.28$, and the coal gets pushed out, matching the West-wide outcome, when $d > 0.60$. At $d = 0.428$ the example lands right back at the no-policy outcome. The plant actually responding to imports here is coal at 1.0 tons per MWh, even though the West's average is only 0.40. A default rate based on the average would be way too low, which is Takeaway~4.
+
+\textbf{Reshuffling.} With $\varphi = 1$, importers claim the West's hydro, nobody pays the default rate, and even $d = 1$ gives the California-only outcome, the worst one in the table. That's Takeaway~3.
+
+%------------------------------------------------
+
+\section{Real Data and Checking the Model}
+\label{sec:data}
+
+The real model has three regions built from the balancing areas in the EIA-930 grid data \cite{eia930}, and 78 groups of plants built from the EPA's eGRID 2023 database \cite{egrid2023}, each with its measured emission rate. Fuel prices are what plants actually paid in 2023 \cite{eia923}. The year is represented by four typical days, one per season, at 24 hours each. The carbon price is \$33 a ton, the average of California's four 2023 auctions \cite{carb2023auction}. Each LP has about 13{,}000 variables and solves in about a tenth of a second. Appendix~\ref{app:data} has the details.
+
+Before trusting the model, I checked it against what actually happened in 2023, using pass/fail rules I wrote down before running anything. The rule: each real 2023 number (generation by fuel, emissions by region, California's price and California's imports) has to land inside the model's range across the reshuffling scenarios, give or take 15\%.
+
+The first try failed. Moving power between regions was free in the model, and since gas is cheaper outside California, the model imported 95 to 108~TWh into California when the real number was 41. Real trading isn't free: utilities pay transmission rates, losses and other costs. So I added a charge for moving power, using published transmission rates from a CAISO study \cite{brattle2016} times one scale factor. I set that factor to match one number, California's real 2023 imports, and got 2.18, which means moving power into California effectively costs about \$14 to \$17 per MWh. After that, all 19 of the other checks passed.
+
+As a second test, I ran 2022 without re-tuning anything. California's numbers still matched, including imports, gas, emissions and price. The Southwest's mix of fuels didn't: the model ran coal harder than real coal plants did, because expensive gas made coal look cheap on paper, while real plants were limited by coal delivery problems the model doesn't know about. Fifteen of 20 checks passed, and I left the misses as a stated limitation instead of tweaking the model to hide them.
+
+%------------------------------------------------
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/V7_claimed_vs_real.png}
+\caption{What California's books claim versus what actually happens to total Western emissions, compared to no policy (2023 data, \$33 a ton). Charging only California's plants, or allowing free reshuffling, makes the books look great while real emissions go up.}
+\label{fig:leakage}
+\end{figure*}
+
+\section{Results}
+\label{sec:results}
+
+Unless I say otherwise, the results use 2023 data, California's 2023 carbon price of \$33 a ton, and a damage value of \$50 a ton.
+
+\subsection{Leakage is real}
+
+Figure~\ref{fig:leakage} and Table~\ref{tab:e1} compare the policies. Charging only California's plants roughly doubles California's imports and raises total Western emissions by 2.8~Mt a year, even though California's books claim a 22.8~Mt cut. That's 112\% leakage, which is worse than doing nothing. Today's rule with no reshuffling does better, with a real cut of 5.4~Mt. With free reshuffling, the books claim a 42.5~Mt cut while real emissions rise by the same 2.8~Mt as under California-only pricing, just as Takeaway~3 says. For comparison, a carbon price across the whole West at the same \$33 would cut 38.1~Mt, about 18\% of the West's emissions.
+
+\begin{table}[hbt]
+\caption{Each policy at \$33 a ton on 2023 data. Cuts are compared to no policy, in Mt of CO$_2$ per year; a negative cut means emissions went up.}
+\label{tab:e1}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Policy & Claimed & Real & Leakage \\
+\midrule
+CA plants only & 22.8 & $-2.8$ & 112\% \\
+First deliverer, $\varphi = 0$ & 6.9 & 5.4 & 22\% \\
+First deliverer, $\varphi = 1$ & 42.5 & $-2.8$ & 107\% \\
+West-wide price & 38.1 & 38.1 & 0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/V6_carbon_value.png}
+\caption{The best default rate for each value of carbon damage, with no reshuffling. Each year uses its own carbon price (\$33 a ton in 2023, \$28 in 2022). The shaded bands are CARB staff's proposed range (20--50\% higher than today) and the EPA's 2023 estimate (\$190--230 a ton).}
+\label{fig:scc}
+\end{figure*}
+
+\subsection{Is 0.428 right?}
+
+At a damage value of \$50 a ton, the best default rate is $d^\star = 0.40$, and today's 0.428 is just as good, to within about \$0.1 million a year. This lines up with Takeaway~4: with hydro dams held to their schedule, one more MWh of imports raises out-of-state emissions by 0.425 tons on average, almost exactly 0.428. (If hydro is allowed to shift water between hours, the number drops to 0.317, because the extra import can be covered by moving water from another hour.) The model can't really tell 0.40 and 0.428 apart. A finer version with 12 monthly days instead of 4 seasonal ones puts the best rate at 0.48, and the coarse model's error is bigger than the difference between these rates (Appendix~\ref{app:robust}).
+
+The bigger question is the damage value, and Figure~\ref{fig:scc} shows how it changes the answer. On 2023 data, 0.428 is the best rate when damage is valued between \$68 and \$90 a ton. Above \$161, the best rate is 0.50. At the EPA's estimate of \$190 to \$230 a ton, the best rate is 0.50 on 2023 data and 0.64 on 2022 data, which is the direction CARB's staff wanted to go. The reason is that when society values carbon above the \$33 California actually charges, the carbon price on imports is too low, and a higher default rate makes up some of the difference.
+
+Takeaway~5 also gives clean break-even points. Raising $d$ to CARB staff's $+20\%$ value (0.514) beats 0.428 only if damage is valued above \$172 a ton, and the $+50\%$ value (0.642) only above \$326. On 2022 data, the $+20\%$ value never beats 0.428, and the $+50\%$ value does above \$161.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/V5_stakes.png}
+\caption{Change in total Western emissions compared to today's rule ($d = 0.428$, no reshuffling), 2023 data at \$33 a ton. Changing the default rate moves emissions by about a quarter of a million tons a year. Allowing reshuffling moves them by about 8 million.}
+\label{fig:stakes}
+\end{figure*}
+
+\subsection{What no default rate can fix}
+
+Figure~\ref{fig:stakes} puts the two levers side by side. Raising the default rate to CARB staff's values cuts Western emissions by about 0.25~Mt a year. Letting importers claim half of the clean out-of-state power adds 8.1~Mt a year, roughly 30 times as much. At the EPA's \$190 a ton, those extra tons are worth about \$1.5 billion a year.
+
+Reshuffling also takes away the default rate's power. With no reshuffling, the best default rate closes 32.7\% of the gap between California-only pricing and a West-wide price. With $\varphi = 0.25$ it closes 21.0\%, with $\varphi = 0.5$ less than 1\%, and with $\varphi = 1$ nothing at all. Even at a \$50 carbon price, the best it does once $\varphi \ge 0.5$ is 2.3\%.
+
+On 2022 data the ordering holds, but the gap is smaller. Raising $d$ to 0.642 cuts 0.47~Mt, and allowing half the clean power to be reshuffled adds 1.0~Mt.
+
+%------------------------------------------------
+
+\section{How the Answer Changed}
+\label{sec:changed}
+
+The results above aren't what I got the first time, and I think the path matters.
+
+\paragraph{The first calibration failed.} As described in Section~\ref{sec:data}, the first version of the model imported more than twice as much power as California really does, and I wrote the failure down instead of quietly adjusting things. The fix had to come from a real-world cost backed by a source, and I limited it to two additions: the trade charge and a minimum amount of California gas that always runs, which stands in for local reliability rules.
+
+\paragraph{My first headline was wrong.} The first full run on real data said 0.428 was too \emph{high}, with a best rate of 0.26. Before believing it, I had the whole pipeline double-checked, and the check found real bugs. Missing hours in the grid data had been filled with zeros instead of being interpolated, which made California's minimum gas output in the fall look like 1.25~GW instead of 4.87~GW. Gas turbines located at coal plants had been given coal's emission rate. And the social cost was counting the trade charge in an inconsistent way. After the fixes, the best rate moved to 0.40. If I hadn't double-checked, I would have told CARB to lower its rate.
+
+\paragraph{One judgment call drives the answer.} The double check also showed that the answer depends on whether the trade charge counts as a real cost to society or just a payment between utilities. I made that an explicit setting and report all three versions (Appendix~\ref{app:robust}). My main case counts all of it, because most of it stands in for real limits the model doesn't have, like congestion inside regions. Under every version, the best rate at \$50 a ton is at most 0.44.
+
+\paragraph{I stopped at version 2.} There were more things I could have added, like more regions, more hours, or a real estimate of reshuffling. I decided not to build a version 3. The open questions left are about data nobody has, like how much reshuffling actually happens, and more modeling wouldn't answer them. It would mostly add knobs to fit.
+
+%------------------------------------------------
+
+\section{How I Built This}
+\label{sec:built}
+
+I want to be upfront about how this was made. I used Claude, Anthropic's AI assistant, throughout the project. Claude wrote most of the code (the LP, the data pipeline and the tests), made the figures, and drafted this paper in LaTeX with me. I drove the modeling decisions, worked through versions of the model on paper, and used Claude to check the model's numbers against my own intuition. The calls I made include:
+\begin{itemize}[noitemsep]
+\item the question and the anchor paper;
+\item a rule for every decision: be useful to a California lawmaker first, and keep the math clean second;
+\item sweeping every number that doesn't come from data instead of picking one, which is why $\varphi$ and $\tau_s$ are scenarios;
+\item making every model feature justify itself by its pros and cons, whether it's needed, and how it fits the optimization theme;
+\item writing the pass/fail rules before running anything, and fixing the failed calibration with only a sourced trade charge and California's must-run gas;
+\item counting imports gross instead of net, since the emissions behind California's exports are already counted at California's plants;
+\item keeping all four reshuffling levels instead of guessing one;
+\item requiring the range of near-best rates to come from the model's own error instead of an arbitrary cutoff;
+\item and stopping at version 2 instead of overfitting.
+\end{itemize}
+The model is written in Python with CVXPY \cite{diamond2016} and the free solver HiGHS \cite{huangfu2018}. One command rebuilds every number and figure in this paper in about four minutes.
+
+%------------------------------------------------
+
+\section{Limitations and What I'd Tell CARB}
+\label{sec:conclusion}
+
+\paragraph{Limitations.} The biggest one is that nobody knows the real reshuffling share $\varphi$. A study of actual import contracts could pin it down. Related to that, the trade charge was fit assuming no reshuffling, and since more reshuffling also means more imports, the two can't be separated using import data alone. The model is also short-run: the plants and the demand are fixed, so nothing gets built or retired. Four typical days stand in for 8{,}760 hours. Three regions hide congestion within each region, and the market is assumed to be competitive. The outage rates for fossil plants are borrowed from another part of the country (PJM \cite{pjm2024}), and the 2022 run gets the Southwest's coal-versus-gas split wrong. Finally, the model never sends power out of California, because the estimated cost of exporting is high.
+
+\paragraph{What I'd tell CARB.} If you think a ton of CO$_2$ does about \$50 of damage, 0.428 is fine. At the EPA's estimate of about \$190, raise it to around 0.50, roughly what your staff proposed. But either way, don't spend much effort on this number. The difference between the choices is about a quarter of a million tons a year, while reshuffling is worth millions of tons. The default rate only works if importers can't relabel clean power, so enforcing the rules against reshuffling matters far more than the exact value of 0.428. One idea the model points to for later is a default rate that changes by hour, since the emission rate of the marginal import swings from 0 to about 1 ton per MWh over the course of a day.
+
+%------------------------------------------------
+\phantomsection
+\section*{Code and Data}
+\addcontentsline{toc}{section}{Code and Data}
+
+The code, data and figures are in a public repository, where one command reproduces everything in this paper: \url{https://github.com/drew-goetzmann/California-Carbon-Leakage-Senior-Seminar}.
+
+\phantomsection
+\section*{Acknowledgments}
+\addcontentsline{toc}{section}{Acknowledgments}
+
+I used Claude, Anthropic's AI assistant, throughout this project. It wrote most of the code, made the figures and helped draft this paper; Section~\ref{sec:built} describes who did what. As is standard for AI tools, Claude is acknowledged here rather than listed as an author, since it can't take responsibility for the work. I reviewed the results and the text, and I take full responsibility for the content, including any errors.
+
+%----------------------------------------------------------------------------------------
+%	REFERENCE LIST
+%----------------------------------------------------------------------------------------
+\phantomsection
+\bibliographystyle{unsrt}
+\bibliography{refs}
+
+%----------------------------------------------------------------------------------------
+%	APPENDICES
+%----------------------------------------------------------------------------------------
+
+\clearpage
+\appendix
+
+\begin{figure*}[t]
+\centering
+\fbox{\begin{minipage}{0.96\textwidth}
+\textbf{The dispatch LP} (dual variables in brackets)
+\begin{align}
+\min_{p,\,f,\,s,\,x,\,u\ \ge\ 0}\quad & \sum_{t} w_t \Big[ \sum_{g} c_g\, p_{gt} + \sum_{\ell} (\varepsilon + h_\ell)\, f_{\ell t} + V \sum_{r} s_{rt} \Big] + \tau A \label{eq:obj}\\
+\text{s.t.}\quad & \sum_{g\in G_r} p_{gt} + \sum_{\ell\in\delta^{\mathrm{in}}(r)} f_{\ell t} - \sum_{\ell\in\delta^{\mathrm{out}}(r)} f_{\ell t} + s_{rt} = D_{rt} && [\lambda_{rt}] \label{eq:balance}\\
+& p_{gt} \le a_{gt} K_g && [\mu_{gt}] \label{eq:cap}\\
+& \textstyle\sum_{g\in G_k} p_{gt} \ge M_{kt} && [\pi_{kt}] \label{eq:mustrun}\\
+& \textstyle\sum_{t\in T_b} p_{gt} \le H_{gb} && [\omega_{gb}] \label{eq:budget}\\
+& f_{\ell t} \le F_\ell && [\eta_{\ell t}] \label{eq:line}
+\end{align}
+\textbf{The accounting term $A$} (tons of CO$_2$ California counts), by policy
+\begin{align}
+\text{No policy:}\quad & A = 0 \label{eq:none}\\
+\text{CA plants only:}\quad & A = A_{\CA} := \textstyle\sum_t w_t \sum_{g\in G_{\CA}} e_g\, p_{gt} \label{eq:caonly}\\
+\text{First deliverer:}\quad & A = A_{\CA} + \textstyle\sum_t w_t \big[ \sum_{g\in G_O} e_g\, x_{gt} + d\, u_t \big] \label{eq:fdfull}\\
+& \textstyle\sum_{g\in G_O} x_{gt} + u_t = \sum_{\ell\in\delta^{\mathrm{in}}(\CA)} f_{\ell t} && [\nu_t] \label{eq:imports}\\
+& x_{gt} \le \varphi\, p_{gt} && [\rho_{gt}] \label{eq:claim}\\
+\text{West-wide price:}\quad & A = \textstyle\sum_t w_t \sum_{g\in G} e_g\, p_{gt} \label{eq:west}
+\end{align}
+\end{minipage}}
+\caption{The full model. Each constraint holds for every region $r$, plant $g$, hour $t$, season $b$, line $\ell$ and must-run group $k$ it mentions. The claim variables $x$ and $u$ and constraints \eqref{eq:imports}--\eqref{eq:claim} appear only under first deliverer.}
+\label{fig:lp}
+\end{figure*}
+
+\section{The Full Model}
+\label{app:model}
+
+Figure~\ref{fig:lp} gives the full LP and Table~\ref{tab:notation} the notation. Compared to the short version in Section~\ref{sec:model}, it adds unserved load $s_{rt}$ with a cost $V$ high enough that no load is ever dropped, the plants' availability $a_{gt}$, California's must-run gas floor \eqref{eq:mustrun}, the hydro water budgets \eqref{eq:budget}, and a tie-breaking charge $\varepsilon = \$0.01$ per MWh on every flow. Constraint \eqref{eq:imports} says every MWh of imports into California has to be accounted for, either claimed from an out-of-state plant or left unspecified, and \eqref{eq:claim} limits claims to the share $\varphi$ of each plant's output. Fuel prices vary by season, so strictly $c_g$ depends on the season too.
+
+The first-deliverer LP has 13{,}440 variables and 13{,}548 constraints. Because costs are linear, the LP can have several optimal dispatches with the same total cost but different emissions; the optimal cost itself is unique \cite[\S3.3]{chen2011}.
+
+\begin{table}[hbt]
+\caption{Notation for the full model.}
+\label{tab:notation}
+\centering\small
+\begin{tabular}{@{}lp{0.62\linewidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$R$, $\CA$, $O$ & regions; California; $O = R\setminus\{\CA\}$ \\
+$G$, $G_r$, $G_O$ & plants; those in region $r$; those outside CA \\
+$L$, $\delta^{\mathrm{in}}(r)$, $\delta^{\mathrm{out}}(r)$ & lines; lines into and out of $r$ \\
+$T$, $w_t$ & hours; days each representative hour stands for \\
+$T_b$ & hours in season $b$ \\
+$c_g$, $e_g$ & cost (\$/MWh); emission rate (t/MWh) \\
+$K_g$, $a_{gt}$ & capacity (MW); availability in $[0,1]$ \\
+$H_{gb}$ & energy budget of plant $g$ in season $b$ (hydro) \\
+$M_{kt}$ & must-run floor for a group $G_k$ of plants \\
+$F_\ell$, $h_\ell$ & line limit (MW); trade charge (\$/MWh) \\
+$D_{rt}$, $V$ & demand (MW); cost of unserved load \\
+$\tau$, $\tau_s$ & carbon price charged; damage value (\$/t) \\
+$d$, $\varphi$ & default rate (t/MWh); reshuffling share \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The Five Results, Stated Formally}
+\label{app:results}
+
+These are the formal versions of the takeaways in Section~\ref{sec:theory}. They come from standard LP duality \cite{bertsimas1997,boyd2004} and from Chen, Liu and Hobbs \cite{chen2011}; I state them without proof. Take $w_t = 1$ for readability.
+
+\begin{result}[Prices are duals]
+For plant $g$ in region $r$ at hour $t$ of season $b$, let $\kappa_g$ be the rate at which $A$ counts its output, and define its effective marginal cost $\hat c_{gt} = c_g + \tau\kappa_g + \omega_{gb} - \pi_{kt} - \varphi\rho_{gt}$ (a term is zero if it doesn't apply to $g$). At an optimum: if $p_{gt} = 0$ then $\hat c_{gt} \ge \lambda_{rt}$; if $0 < p_{gt} < a_{gt}K_g$ then $\hat c_{gt} = \lambda_{rt}$; and if $p_{gt} = a_{gt}K_g$ then $\hat c_{gt} \le \lambda_{rt}$, with scarcity rent $\mu_{gt} = \lambda_{rt} - \hat c_{gt}$. For a line $\ell$ from $r$ to $r'$, $\eta_{\ell t} = \max\{0,\ \lambda_{r't} - \lambda_{rt} - \varepsilon - h_\ell - \nu_{\ell t}\}$, where $\nu_{\ell t} = \nu_t$ for lines into California under first deliverer and 0 otherwise, and $\nu_t = \tau d$ whenever some imports are unspecified.
+\end{result}
+
+\begin{result}[A cap works like a price]
+Write the objective as $K(z) + \tau A(z)$ over the feasible set $P$, and let $\tau^\ast \ge 0$ be an optimal dual of the cap in $\min\{K(z) : z\in P,\ A(z) \le \bar A\}$. Every solution of the cap problem minimizes $K + \tau^\ast A$ over $P$, and a minimizer of $K + \tau^\ast A$ with $A(z) = \bar A$ solves the cap problem. The set of such $\tau^\ast$ is $-\partial V(\bar A)$, where $V$ is the cap problem's optimal value, so it can be an interval \cite[App.~B]{chen2011}.
+\end{result}
+
+\begin{result}[Reshuffling neutrality]
+Let $(p^\circ, f^\circ)$ solve the California-plants-only LP, with imports $I^\circ_t$. If $\varphi = 1$ and $\sum_{g\in G_O,\ e_g = 0} p^\circ_{gt} \ge I^\circ_t$ for every $t$, then for every $d \ge 0$, $(p^\circ, f^\circ)$ with all imports claimed from zero-emission plants and $u = 0$ is optimal for first deliverer.
+\end{result}
+
+\begin{result}[The efficient default rate]
+In one hour with $\varphi = 0$ and $\tau > 0$, suppose one more MWh of imports replaces California output with cost $c_{\CA}$ and emission rate $e_{\CA}$, and is produced out of state at cost $c_O$ by plants with emission rate $m$. First deliverer imports it if and only if $c_O + \tau d < c_{\CA} + \tau e_{\CA}$; a West-wide price imports it if and only if $c_O + \tau m < c_{\CA} + \tau e_{\CA}$. The two rules agree for every $(c_O, c_{\CA}, e_{\CA})$ if and only if $d = m$.
+\end{result}
+
+\begin{result}[The carbon-value envelope]
+Fix $\tau$, $\varphi$ and a finite grid $D$ of default rates. For each $d$, $SC(d;\tau_s) = C(d) + \tau_s E(d)$ is affine in $\tau_s$, so $S(\tau_s) = \min_{d\in D} SC(d;\tau_s)$ is concave and piecewise linear. If $d_1$ is best at $\tau_s$ and $d_2$ is best at some $\tau_s' > \tau_s$, then $E(d_2) \le E(d_1)$. If $E(d') < E(d)$, then $d'$ beats $d$ exactly when $\tau_s > [C(d') - C(d)]/[E(d) - E(d')]$.
+\end{result}
+
+A related fact: $d$ only enters the LP as the cost of unspecified imports, so the optimal corner of the LP only changes at finitely many values of $d$. Social cost is therefore a step function of $d$ (Figure~\ref{fig:bestrate}), the best $d$ is really a range, and I report it to the 0.02 spacing of the grid.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/V1_network.png}
+\caption{The model of the Western grid in 2023 under today's rule ($d = 0.428$, no reshuffling, \$33 a ton). Bars show where each region's power comes from; arrows show yearly flows between regions. Almost all of California's imports come from the Southwest.}
+\label{fig:network}
+\end{figure*}
+
+\section{Data and Calibration Details}
+\label{app:data}
+
+\paragraph{Data.} The three regions (Figure~\ref{fig:network}) are groups of balancing authorities in the EIA-930 data \cite{eia930}. The 78 plant groups come from eGRID 2023 \cite{egrid2023}: fossil plants are grouped by region and technology (coal, gas combined cycle, gas turbine, gas steam, oil) into up to five bins each, ordered by cost, with each bin's capacity and its measured emission rate weighted by generation. Fuel prices are the delivered costs plants paid in 2023, by season, from EIA-923 \cite{eia923}. Hourly demand and the hourly shapes of wind and solar come from EIA-930. Hydro has a fixed part plus a flexible part with a seasonal water budget. Line limits are the largest hourly flows observed in 2023. Fossil plants are derated for breakdowns using class averages from PJM \cite{pjm2024}. California's must-run gas floor is the lowest hourly California gas output seen in each season, 2.6 to 4.9~GW. The carbon price of \$33 a ton is the mean of CARB's four 2023 auction results \cite{carb2023auction}.
+
+\paragraph{Trade charge.} Each exporting utility's published ``hurdle rate'' from the CAISO--Brattle SB~350 study \cite{brattle2016} is converted to 2023 dollars and weighted by 2023 exports, giving \$6.5 to \$12.3 per MWh depending on the line. One scale factor multiplies them all; fitting it to California's measured 2023 imports gives 2.18. With the published rates alone (scale 1), four of the checks still fail.
+
+\begin{table}[hbt]
+\caption{Selected 2023 checks. The model range is across the four reshuffling levels at $d = 0.428$. A check passes if the real value is within 15\% of the range. California's imports were used to fit the trade charge, so they don't count as a check.}
+\label{tab:calib}
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Target & Actual & Model \\
+\midrule
+CA imports (TWh) & 41.0 & 40.9 (fitted) \\
+CA gas generation (TWh) & 93.5 & 46.9--93.8 \\
+CA CO$_2$ (Mt) & 42.5 & 21.1--39.2 \\
+CA price (\$/MWh) & 63 & 67--73 \\
+NW CO$_2$ (Mt) & 37.8 & 33.0--46.7 \\
+SW CO$_2$ (Mt) & 141.0 & 137.3--149.9 \\
+SW coal generation (TWh) & 82.5 & 80.7--83.1 \\
+SW gas generation (TWh) & 121.4 & 127.7--150.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/V4_best_rate.png}
+\caption{How much extra social cost each default rate causes compared to the best one, with carbon damage at \$50 a ton and no reshuffling (2023 data, \$33 a ton). It's a step function, as Appendix~\ref{app:results} explains. The best rate (0.40) and today's 0.428 cost the same to within \$0.1 million a year; CARB staff's $+20\%$ and $+50\%$ values cost \$30 million and \$71 million more.}
+\label{fig:bestrate}
+\end{figure*}
+
+\section{More Results and Robustness}
+\label{app:robust}
+
+\paragraph{How precise is the best rate?} Figure~\ref{fig:bestrate} shows the cost of each rate. The model squeezes the year into four seasonal days. A finer version with 12 monthly days puts the best rate at 0.48, and using the coarse model's 0.40 instead costs 4.5\% of the gap by the finer model's measure. Differences smaller than that can't be trusted, and every rate from 0.30 to 0.86 falls within that margin of the best one.
+
+\paragraph{Is the trade charge a real cost?} Table~\ref{tab:friction} shows the best rate depending on how much of the trade charge counts as a real cost to society instead of a payment between utilities. My main case counts all of it. It's the only version where social cost matches the LP's own objective, and most of the charge stands in for real limits the model doesn't have, like congestion within regions and reliability rules. In every version the best rate is at most 0.44.
+
+\begin{table}[hbt]
+\caption{Best default rate depending on how much of the trade charge counts as a real cost (no reshuffling, damage at \$50 a ton, each year at its own carbon price).}
+\label{tab:friction}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Charge counted & Share & 2023 & 2022 \\
+\midrule
+All (main case) & 100\% & 0.40 & 0.42--0.44 \\
+Excess over tariffs & 54\% & 0.34 & 0.32 \\
+None (transfers) & 0\% & 0.18 & 0.00--0.02 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Other inputs.} Changing one input at a time, the best rate ranges from 0.40 to 0.62. Coal prices (20\% lower or 25\% higher), hydro water ($\pm20\%$) and the capacity of the lines into California ($\pm50\%$) keep it between 0.40 and 0.43. Gas prices move it the most among changes that keep the model calibrated: 30\% cheaper gas gives 0.50--0.58 and 40\% more expensive gas gives 0.54. So ``keep 0.428'' is advice for gas prices like 2023's. Free trade or the published trade rates alone give 0.56--0.62, but both fail the 2023 checks.
+
+\paragraph{2023 versus 2022.} Table~\ref{tab:years} compares the two years. The trade charge's scale is held at its 2023 value in 2022.
+
+\begin{table}[hbt]
+\caption{The main case in both years.}
+\label{tab:years}
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & 2023 & 2022 \\
+\midrule
+Carbon price (\$/t) & 33 & 28 \\
+Checks passed & 19 of 19 & 15 of 20 \\
+Best rate, damage \$50/t & 0.40 & 0.42--0.44 \\
+Best rate, damage \$190--230/t & 0.50 & 0.64 \\
+Marginal import rate, hydro fixed & 0.425 & 0.398 \\
+$+20\%$ beats 0.428 above & \$172/t & never \\
+$+50\%$ beats 0.428 above & \$326/t & \$161/t \\
+Best gap closed, $\varphi \ge 0.5$ & 2.3\% & 2.2\% \\
+Leakage, CA plants only & 112\% & 107\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%----------------------------------------------------------------------------------------
+
+\end{document}

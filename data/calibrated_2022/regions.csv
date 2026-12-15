@@ -1,0 +1,4 @@
+region,regulated,description
+CA,True,California balancing authorities
+NW,False,Northwest BAs (CEC import region)
+SW,False,Southwest BAs (CEC import region)

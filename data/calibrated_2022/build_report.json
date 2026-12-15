@@ -1,0 +1,906 @@
+{
+  "year": 2022,
+  "days": "seasonal",
+  "dropped_generators": {
+    "storage": {
+      "generators": 211,
+      "mw": 10013.9,
+      "gwh": -554.2
+    },
+    "status": {
+      "generators": 146,
+      "mw": 2807.5,
+      "gwh": 4893.5
+    },
+    "unknown fuel": {
+      "generators": 0,
+      "mw": 0.0,
+      "gwh": 0.0
+    }
+  },
+  "multi_technology_plants": {
+    "multi_tech_plants": 49,
+    "generators_re_rated": 267,
+    "gwh_re_rated": 44577.5
+  },
+  "load": {
+    "min_mw": 17079.738677536236,
+    "clipped_hours": 0,
+    "external_net_import_twh": {
+      "CA": -0.99,
+      "NW": 3.09,
+      "SW": 1.61
+    },
+    "battery_shape_peak_mw": {
+      "CA": 1680.858695652174,
+      "NW": 6.410113960113961,
+      "SW": 48.921245421245544
+    }
+  },
+  "heat_or_co2_rate_filled_mw": {
+    "CA coal heat_rate": 27.3,
+    "CA gas CC heat_rate": 255.0,
+    "CA gas CT heat_rate": 984.7,
+    "CA gas steam heat_rate": 1445.6,
+    "CA oil heat_rate": 79.8,
+    "NW gas CC heat_rate": 5.5,
+    "NW gas CT heat_rate": 380.8,
+    "NW oil heat_rate": 1.0,
+    "SW gas CC heat_rate": 24.2,
+    "SW gas CT heat_rate": 265.9,
+    "SW oil heat_rate": 120.6
+  },
+  "profile_energy_clipped_share": {
+    "CA_nuclear": 0.0,
+    "CA_solar": 0.0,
+    "CA_wind": 0.0,
+    "NW_nuclear": 0.0,
+    "NW_solar": 0.0,
+    "NW_wind": 0.0,
+    "SW_nuclear": 0.0,
+    "SW_solar": 0.0,
+    "SW_wind": 0.0
+  },
+  "remote_plants": [
+    {
+      "ORISPL": 6481.0,
+      "PNAME": "Intermountain",
+      "PSTATABB": "UT",
+      "BACODE": "LDWP",
+      "region": "CA",
+      "tech": "coal",
+      "cap_mw": 1640.0,
+      "gen_mwh": 5510314.0
+    },
+    {
+      "ORISPL": 55112.0,
+      "PNAME": "Calpine Sutter Energy Center",
+      "PSTATABB": "CA",
+      "BACODE": "WALC",
+      "region": "SW",
+      "tech": "gas CC",
+      "cap_mw": 636.0,
+      "gen_mwh": 2633375.0
+    },
+    {
+      "ORISPL": 55077.0,
+      "PNAME": "Desert Star Energy Center",
+      "PSTATABB": "NV",
+      "BACODE": "CISO",
+      "region": "CA",
+      "tech": "gas CC",
+      "cap_mw": 537.3,
+      "gen_mwh": 1519883.0
+    },
+    {
+      "ORISPL": 57373.0,
+      "PNAME": "Agua Caliente Solar Project",
+      "PSTATABB": "AZ",
+      "BACODE": "CISO",
+      "region": "CA",
+      "tech": "solar",
+      "cap_mw": 347.7,
+      "gen_mwh": 726680.0
+    },
+    {
+      "ORISPL": 58644.0,
+      "PNAME": "Silver State Solar Power South",
+      "PSTATABB": "NV",
+      "BACODE": "CISO",
+      "region": "CA",
+      "tech": "solar",
+      "cap_mw": 260.1,
+      "gen_mwh": 636966.0
+    },
+    {
+      "ORISPL": 58915.0,
+      "PNAME": "Copper Mountain Solar 3",
+      "PSTATABB": "NV",
+      "BACODE": "LDWP",
+      "region": "CA",
+      "tech": "solar",
+      "cap_mw": 255.0,
+      "gen_mwh": 617106.0
+    },
+    {
+      "ORISPL": 60308.0,
+      "PNAME": "Mesquite Solar 3, LLC",
+      "PSTATABB": "AZ",
+      "BACODE": "CISO",
+      "region": "CA",
+      "tech": "solar",
+      "cap_mw": 150.0,
+      "gen_mwh": 457658.0
+    },
+    {
+      "ORISPL": 52015.0,
+      "PNAME": "Dixie Valley",
+      "PSTATABB": "NV",
+      "BACODE": "CISO",
+      "region": "CA",
+      "tech": "geothermal",
+      "cap_mw": 70.9,
+      "gen_mwh": 426483.0
+    },
+    {
+      "ORISPL": 447.0,
+      "PNAME": "Parker Dam",
+      "PSTATABB": "CA",
+      "BACODE": "WALC",
+      "region": "SW",
+      "tech": "hydro",
+      "cap_mw": 120.0,
+      "gen_mwh": 425461.0
+    },
+    {
+      "ORISPL": 57707.0,
+      "PNAME": "Mesquite Solar 1",
+      "PSTATABB": "AZ",
+      "BACODE": "CISO",
+      "region": "CA",
+      "tech": "solar",
+      "cap_mw": 170.0,
+      "gen_mwh": 414544.0
+    },
+    {
+      "ORISPL": 60827.0,
+      "PNAME": "Sun Streams, LLC",
+      "PSTATABB": "AZ",
+      "BACODE": "CISO",
+      "region": "CA",
+      "tech": "solar",
+      "cap_mw": 160.0,
+      "gen_mwh": 406963.0
+    },
+    {
+      "ORISPL": 63440.0,
+      "PNAME": "Sun Streams 2",
+      "PSTATABB": "AZ",
+      "BACODE": "CISO",
+      "region": "CA",
+      "tech": "solar",
+      "cap_mw": 150.0,
+      "gen_mwh": 395420.0
+    },
+    {
+      "ORISPL": 58017.0,
+      "PNAME": "Copper Mountain Solar 2",
+      "PSTATABB": "NV",
+      "BACODE": "CISO",
+      "region": "CA",
+      "tech": "solar",
+      "cap_mw": 154.0,
+      "gen_mwh": 364764.0
+    },
+    {
+      "ORISPL": 57079.0,
+      "PNAME": "Milford Wind Corridor I LLC",
+      "PSTATABB": "UT",
+      "BACODE": "LDWP",
+      "region": "CA",
+      "tech": "wind",
+      "cap_mw": 203.5,
+      "gen_mwh": 353503.0
+    },
+    {
+      "ORISPL": 60307.0,
+      "PNAME": "Mesquite Solar 2, LLC",
+      "PSTATABB": "AZ",
+      "BACODE": "CISO",
+      "region": "CA",
+      "tech": "solar",
+      "cap_mw": 100.0,
+      "gen_mwh": 253872.0
+    },
+    {
+      "ORISPL": 59814.0,
+      "PNAME": "Copper Mountain Solar 4, LLC",
+      "PSTATABB": "NV",
+      "BACODE": "CISO",
+      "region": "CA",
+      "tech": "solar",
+      "cap_mw": 93.6,
+      "gen_mwh": 238585.0
+    },
+    {
+      "ORISPL": 59826.0,
+      "PNAME": "Sunshine Valley Solar",
+      "PSTATABB": "NV",
+      "BACODE": "CISO",
+      "region": "CA",
+      "tech": "solar",
+      "cap_mw": 103.5,
+      "gen_mwh": 233642.0
+    },
+    {
+      "ORISPL": 57107.0,
+      "PNAME": "Milford Wind Corridor Stage II LLC",
+      "PSTATABB": "UT",
+      "BACODE": "LDWP",
+      "region": "CA",
+      "tech": "wind",
+      "cap_mw": 102.0,
+      "gen_mwh": 170164.0
+    },
+    {
+      "ORISPL": 57205.0,
+      "PNAME": "CM48",
+      "PSTATABB": "NV",
+      "BACODE": "CISO",
+      "region": "CA",
+      "tech": "solar",
+      "cap_mw": 48.0,
+      "gen_mwh": 98100.0
+    },
+    {
+      "ORISPL": 297.0,
+      "PNAME": "Iron Gate",
+      "PSTATABB": "CA",
+      "BACODE": "PACW",
+      "region": "NW",
+      "tech": "hydro",
+      "cap_mw": 18.0,
+      "gen_mwh": 77201.0
+    },
+    {
+      "ORISPL": 295.0,
+      "PNAME": "Copco 2",
+      "PSTATABB": "CA",
+      "BACODE": "PACW",
+      "region": "NW",
+      "tech": "hydro",
+      "cap_mw": 27.0,
+      "gen_mwh": 76669.0
+    },
+    {
+      "ORISPL": 294.0,
+      "PNAME": "Copco 1",
+      "PSTATABB": "CA",
+      "BACODE": "PACW",
+      "region": "NW",
+      "tech": "hydro",
+      "cap_mw": 20.0,
+      "gen_mwh": 64464.0
+    },
+    {
+      "ORISPL": 56469.0,
+      "PNAME": "Roseburg Forest Products Biomass",
+      "PSTATABB": "CA",
+      "BACODE": "PACW",
+      "region": "NW",
+      "tech": "biomass",
+      "cap_mw": 13.4,
+      "gen_mwh": 34042.0
+    },
+    {
+      "ORISPL": 56944.0,
+      "PNAME": "CM10",
+      "PSTATABB": "NV",
+      "BACODE": "CISO",
+      "region": "CA",
+      "tech": "solar",
+      "cap_mw": 10.0,
+      "gen_mwh": 18948.0
+    },
+    {
+      "ORISPL": 57364.0,
+      "PNAME": "Siphon Drop Power Plant",
+      "PSTATABB": "CA",
+      "BACODE": "WALC",
+      "region": "SW",
+      "tech": "hydro",
+      "cap_mw": 4.4,
+      "gen_mwh": 11807.0
+    },
+    {
+      "ORISPL": 7066.0,
+      "PNAME": "Stampede",
+      "PSTATABB": "CA",
+      "BACODE": "NEVP",
+      "region": "SW",
+      "tech": "hydro",
+      "cap_mw": 3.6,
+      "gen_mwh": 8291.0
+    },
+    {
+      "ORISPL": 65089.0,
+      "PNAME": "Foothill Sanitary Landfill - Solar Array",
+      "PSTATABB": "CA",
+      "BACODE": "PACW",
+      "region": "NW",
+      "tech": "solar",
+      "cap_mw": 3.6,
+      "gen_mwh": 8152.0
+    },
+    {
+      "ORISPL": 50179.0,
+      "PNAME": "Box Canyon Dam",
+      "PSTATABB": "CA",
+      "BACODE": "PACW",
+      "region": "NW",
+      "tech": "hydro",
+      "cap_mw": 5.0,
+      "gen_mwh": 6127.0
+    },
+    {
+      "ORISPL": 296.0,
+      "PNAME": "Fall Creek",
+      "PSTATABB": "CA",
+      "BACODE": "PACW",
+      "region": "NW",
+      "tech": "hydro",
+      "cap_mw": 2.1,
+      "gen_mwh": 6024.0
+    },
+    {
+      "ORISPL": 50961.0,
+      "PNAME": "Slate Creek",
+      "PSTATABB": "CA",
+      "BACODE": "PACW",
+      "region": "NW",
+      "tech": "hydro",
+      "cap_mw": 4.2,
+      "gen_mwh": 4919.0
+    },
+    {
+      "ORISPL": 59978.0,
+      "PNAME": "Adapture CA2, LLC",
+      "PSTATABB": "CA",
+      "BACODE": "PACW",
+      "region": "NW",
+      "tech": "solar",
+      "cap_mw": 1.5,
+      "gen_mwh": 3546.0
+    },
+    {
+      "ORISPL": 59948.0,
+      "PNAME": "Bakersfield 111",
+      "PSTATABB": "CA",
+      "BACODE": "PACW",
+      "region": "NW",
+      "tech": "solar",
+      "cap_mw": 1.4,
+      "gen_mwh": 619.0
+    },
+    {
+      "ORISPL": 66466.0,
+      "PNAME": "Blue Skies Solar, LLC",
+      "PSTATABB": "CA",
+      "BACODE": "PACW",
+      "region": "NW",
+      "tech": "solar",
+      "cap_mw": 1.0,
+      "gen_mwh": 239.0
+    },
+    {
+      "ORISPL": 6518.0,
+      "PNAME": "Kings Beach",
+      "PSTATABB": "CA",
+      "BACODE": "NEVP",
+      "region": "SW",
+      "tech": "oil",
+      "cap_mw": 15.0,
+      "gen_mwh": 0.0
+    }
+  ],
+  "reconciliation_twh": {
+    "CA": {
+      "eia930_total": 208.95,
+      "egrid_total": 213.13,
+      "eia930": {
+        "coal": 4.11,
+        "gas": 102.02,
+        "nuclear": 17.67,
+        "oil": 0.5,
+        "hydro": 18.79,
+        "solar": 41.03,
+        "wind": 18.25,
+        "other": 6.58,
+        "unknown": 0.0
+      },
+      "egrid": {
+        "biomass": 5.53,
+        "coal": 5.89,
+        "gas": 95.22,
+        "geothermal": 11.55,
+        "hydro": 16.95,
+        "nuclear": 17.59,
+        "oil": 0.07,
+        "other": 1.61,
+        "solar": 43.63,
+        "wind": 15.08
+      }
+    },
+    "NW": {
+      "eia930_total": 210.43,
+      "egrid_total": 220.18,
+      "eia930": {
+        "coal": 18.2,
+        "gas": 28.16,
+        "nuclear": 9.86,
+        "oil": 0.46,
+        "hydro": 128.19,
+        "solar": 2.32,
+        "wind": 19.78,
+        "other": 3.47,
+        "unknown": 0.0
+      },
+      "egrid": {
+        "biomass": 3.13,
+        "coal": 15.68,
+        "gas": 38.48,
+        "geothermal": 0.27,
+        "hydro": 129.44,
+        "nuclear": 9.85,
+        "oil": 0.0,
+        "other": 0.05,
+        "solar": 2.26,
+        "wind": 21.03
+      }
+    },
+    "SW": {
+      "eia930_total": 296.74,
+      "egrid_total": 311.54,
+      "eia930": {
+        "coal": 94.51,
+        "gas": 96.49,
+        "nuclear": 31.99,
+        "oil": -0.0,
+        "hydro": 11.68,
+        "solar": 17.68,
+        "wind": 39.47,
+        "other": 4.93,
+        "unknown": 0.0
+      },
+      "egrid": {
+        "biomass": 0.51,
+        "coal": 97.84,
+        "gas": 108.56,
+        "geothermal": 4.0,
+        "hydro": 9.49,
+        "nuclear": 31.94,
+        "oil": 0.12,
+        "other": 0.33,
+        "solar": 18.39,
+        "wind": 40.36
+      }
+    }
+  },
+  "line_limits_mw": [
+    {
+      "from_region": "CA",
+      "to_region": "NW",
+      "limit_mw": 2585.0,
+      "hurdle_usd_mwh": 9.888
+    },
+    {
+      "from_region": "NW",
+      "to_region": "CA",
+      "limit_mw": 7961.0,
+      "hurdle_usd_mwh": 7.679
+    },
+    {
+      "from_region": "CA",
+      "to_region": "SW",
+      "limit_mw": 2809.0,
+      "hurdle_usd_mwh": 8.99
+    },
+    {
+      "from_region": "SW",
+      "to_region": "CA",
+      "limit_mw": 7232.0,
+      "hurdle_usd_mwh": 6.33
+    },
+    {
+      "from_region": "NW",
+      "to_region": "SW",
+      "limit_mw": 2950.0,
+      "hurdle_usd_mwh": 6.703
+    },
+    {
+      "from_region": "SW",
+      "to_region": "NW",
+      "limit_mw": 2446.0,
+      "hurdle_usd_mwh": 6.483
+    }
+  ],
+  "line_hurdles": {
+    "CA->NW": {
+      "usd_per_mwh": 9.89,
+      "exporter_shares": {
+        "BANC": 0.216,
+        "CISO": 0.25,
+        "LDWP": 0.534
+      }
+    },
+    "CA->SW": {
+      "usd_per_mwh": 8.99,
+      "exporter_shares": {
+        "CISO": 0.053,
+        "IID": 0.038,
+        "LDWP": 0.909
+      }
+    },
+    "NW->CA": {
+      "usd_per_mwh": 7.68,
+      "exporter_shares": {
+        "BPAT": 0.998,
+        "PACW": 0.002
+      }
+    },
+    "NW->SW": {
+      "usd_per_mwh": 6.7,
+      "exporter_shares": {
+        "BPAT": 0.058,
+        "GRID": 0.529,
+        "IPCO": 0.059,
+        "NWMT": 0.061,
+        "PACW": 0.256,
+        "WAUW": 0.038
+      }
+    },
+    "SW->CA": {
+      "usd_per_mwh": 6.33,
+      "exporter_shares": {
+        "AZPS": 0.274,
+        "NEVP": 0.218,
+        "PACE": 0.043,
+        "SRP": 0.262,
+        "WALC": 0.203
+      }
+    },
+    "SW->NW": {
+      "usd_per_mwh": 6.48,
+      "exporter_shares": {
+        "NEVP": 0.024,
+        "PACE": 0.974,
+        "PNM": 0.0,
+        "SRP": 0.0,
+        "WACM": 0.002
+      }
+    }
+  },
+  "must_run": {
+    "eia930_lowest_hour_mw": {
+      "fall": 4266.0,
+      "spring": 2842.0,
+      "summer": 3112.0,
+      "winter": 3692.0
+    },
+    "egrid_over_eia930_gas": 0.9333
+  },
+  "regional_prices": [
+    {
+      "region": "CA",
+      "fuel": "coal",
+      "block": "fall",
+      "price": 2.421
+    },
+    {
+      "region": "CA",
+      "fuel": "coal",
+      "block": "spring",
+      "price": 2.37
+    },
+    {
+      "region": "CA",
+      "fuel": "coal",
+      "block": "summer",
+      "price": 2.345
+    },
+    {
+      "region": "CA",
+      "fuel": "coal",
+      "block": "winter",
+      "price": 2.38
+    },
+    {
+      "region": "CA",
+      "fuel": "gas",
+      "block": "fall",
+      "price": 8.784
+    },
+    {
+      "region": "CA",
+      "fuel": "gas",
+      "block": "spring",
+      "price": 7.088
+    },
+    {
+      "region": "CA",
+      "fuel": "gas",
+      "block": "summer",
+      "price": 9.172
+    },
+    {
+      "region": "CA",
+      "fuel": "gas",
+      "block": "winter",
+      "price": 12.821
+    },
+    {
+      "region": "CA",
+      "fuel": "oil",
+      "block": "fall",
+      "price": 31.416
+    },
+    {
+      "region": "CA",
+      "fuel": "oil",
+      "block": "spring",
+      "price": 29.913
+    },
+    {
+      "region": "CA",
+      "fuel": "oil",
+      "block": "winter",
+      "price": 26.787
+    },
+    {
+      "region": "NW",
+      "fuel": "gas",
+      "block": "fall",
+      "price": 5.746
+    },
+    {
+      "region": "NW",
+      "fuel": "gas",
+      "block": "spring",
+      "price": 4.717
+    },
+    {
+      "region": "NW",
+      "fuel": "gas",
+      "block": "summer",
+      "price": 5.98
+    },
+    {
+      "region": "NW",
+      "fuel": "gas",
+      "block": "winter",
+      "price": 8.777
+    },
+    {
+      "region": "NW",
+      "fuel": "oil",
+      "block": "fall",
+      "price": 34.825
+    },
+    {
+      "region": "NW",
+      "fuel": "oil",
+      "block": "winter",
+      "price": 23.142
+    },
+    {
+      "region": "SW",
+      "fuel": "coal",
+      "block": "fall",
+      "price": 2.217
+    },
+    {
+      "region": "SW",
+      "fuel": "coal",
+      "block": "spring",
+      "price": 2.145
+    },
+    {
+      "region": "SW",
+      "fuel": "coal",
+      "block": "summer",
+      "price": 2.22
+    },
+    {
+      "region": "SW",
+      "fuel": "coal",
+      "block": "winter",
+      "price": 2.232
+    },
+    {
+      "region": "SW",
+      "fuel": "gas",
+      "block": "fall",
+      "price": 7.046
+    },
+    {
+      "region": "SW",
+      "fuel": "gas",
+      "block": "spring",
+      "price": 6.365
+    },
+    {
+      "region": "SW",
+      "fuel": "gas",
+      "block": "summer",
+      "price": 8.368
+    },
+    {
+      "region": "SW",
+      "fuel": "gas",
+      "block": "winter",
+      "price": 8.332
+    },
+    {
+      "region": "SW",
+      "fuel": "oil",
+      "block": "fall",
+      "price": 30.476
+    },
+    {
+      "region": "SW",
+      "fuel": "oil",
+      "block": "spring",
+      "price": 30.376
+    },
+    {
+      "region": "SW",
+      "fuel": "oil",
+      "block": "summer",
+      "price": 30.745
+    },
+    {
+      "region": "SW",
+      "fuel": "oil",
+      "block": "winter",
+      "price": 22.567
+    },
+    {
+      "region": "WEST",
+      "fuel": "coal",
+      "block": "fall",
+      "price": 2.227
+    },
+    {
+      "region": "WEST",
+      "fuel": "coal",
+      "block": "spring",
+      "price": 2.16
+    },
+    {
+      "region": "WEST",
+      "fuel": "coal",
+      "block": "summer",
+      "price": 2.229
+    },
+    {
+      "region": "WEST",
+      "fuel": "coal",
+      "block": "winter",
+      "price": 2.242
+    },
+    {
+      "region": "WEST",
+      "fuel": "gas",
+      "block": "fall",
+      "price": 7.119
+    },
+    {
+      "region": "WEST",
+      "fuel": "gas",
+      "block": "spring",
+      "price": 6.209
+    },
+    {
+      "region": "WEST",
+      "fuel": "gas",
+      "block": "summer",
+      "price": 8.24
+    },
+    {
+      "region": "WEST",
+      "fuel": "gas",
+      "block": "winter",
+      "price": 9.276
+    },
+    {
+      "region": "WEST",
+      "fuel": "oil",
+      "block": "fall",
+      "price": 30.775
+    },
+    {
+      "region": "WEST",
+      "fuel": "oil",
+      "block": "spring",
+      "price": 30.289
+    },
+    {
+      "region": "WEST",
+      "fuel": "oil",
+      "block": "summer",
+      "price": 30.745
+    },
+    {
+      "region": "WEST",
+      "fuel": "oil",
+      "block": "winter",
+      "price": 23.069
+    },
+    {
+      "region": "CA",
+      "fuel": "coal",
+      "block": "year",
+      "price": 2.376
+    },
+    {
+      "region": "CA",
+      "fuel": "gas",
+      "block": "year",
+      "price": 9.657
+    },
+    {
+      "region": "CA",
+      "fuel": "oil",
+      "block": "year",
+      "price": 29.684
+    },
+    {
+      "region": "NW",
+      "fuel": "gas",
+      "block": "year",
+      "price": 6.527
+    },
+    {
+      "region": "NW",
+      "fuel": "oil",
+      "block": "year",
+      "price": 23.405
+    },
+    {
+      "region": "SW",
+      "fuel": "coal",
+      "block": "year",
+      "price": 2.204
+    },
+    {
+      "region": "SW",
+      "fuel": "gas",
+      "block": "year",
+      "price": 7.6
+    },
+    {
+      "region": "SW",
+      "fuel": "oil",
+      "block": "year",
+      "price": 27.751
+    },
+    {
+      "region": "WEST",
+      "fuel": "coal",
+      "block": "year",
+      "price": 2.215
+    },
+    {
+      "region": "WEST",
+      "fuel": "gas",
+      "block": "year",
+      "price": 7.789
+    },
+    {
+      "region": "WEST",
+      "fuel": "oil",
+      "block": "year",
+      "price": 27.445
+    }
+  ]
+}
