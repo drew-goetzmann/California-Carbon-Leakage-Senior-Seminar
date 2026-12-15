@@ -1,13 +1,11 @@
-"""The paper's figures V1, V2 and V4-V7: pictures of the model and its main results.
+"""The paper's four figures: pictures of the model and its main results.
 
     python paper/make_figures.py        # writes paper/figures/V*.png
 
-V1  the network: three regions, generation mix, power flows (main case, re-solved)
-V2  the small example (MATH §5): how the default rate decides an import, solved across d
-V4  extra social cost of each default rate at $50/t (from the run's sweep table)
-V5  change in emissions from raising d vs. from reshuffling
-V6  the best default rate against the value of CO2 damage, 2023 and 2022 (exact envelopes)
-V7  claimed vs. real emission cuts by policy (a plain-language F1)
+V1  the network: three regions, generation mix, power flows (Figure 5)
+V5  change in emissions from raising d vs. from reshuffling (Figure 3)
+V6  the best default rate against the value of CO2 damage, 2023 and 2022 (Figure 2)
+V7  claimed vs. real emission cuts by policy (Figure 1)
 """
 from __future__ import annotations
 
@@ -16,16 +14,14 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import yaml
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from leakage.config import load_config, network_from_config, options_from_config  # noqa: E402
-from leakage.data import network_from_dict  # noqa: E402
-from leakage.model import ModelOptions, solve  # noqa: E402
-from leakage.plots import (AXIS, GROUP_COLORS, INK, INK2, MUTED, SLOTS, SURFACE,  # noqa: E402
+from leakage.model import solve  # noqa: E402
+from leakage.plots import (AXIS, GROUP_COLORS, INK, INK2, SLOTS, SURFACE,  # noqa: E402
                            TECH_GROUPS, WASH, Figures, plt, tech_group_check)
 from leakage.policies import Policy  # noqa: E402
 
@@ -42,16 +38,14 @@ BOX_W, BOX_H = 3.0, 1.5
 
 
 class PaperFigures(Figures):
-    """Wide figures: a slightly smaller canvas at the same pixel size (so text reads larger)
-    and a single short source line instead of the two-line run footer."""
+    """Wide figures: a slightly smaller canvas at the same pixel size (so text reads larger),
+    and no footer, since the paper's captions explain each figure."""
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.size, self.dpi = (8.8, 4.95), 227
 
     def save(self, fig, name: str, note: str = "") -> Path:
-        if note:
-            fig.text(0.08, 0.03, note, fontsize=8.5, color=MUTED, ha="left")
         path = self.outdir / f"{name}.png"
         fig.savefig(path, dpi=self.dpi)
         plt.close(fig)
@@ -151,97 +145,24 @@ def v1_network(F, net, res):
 
 
 # ---------------------------------------------------------------------------
-# V2: the toy, solved across d
-# ---------------------------------------------------------------------------
-def v2_toy(F):
-    spec = yaml.safe_load((ROOT / "tests" / "oracle" / "toy_case.yaml").read_text(encoding="utf-8"))
-    net = network_from_dict(spec["network"], label="Toy example (MATH §5)")
-    tau = float(spec["carbon_price"])
-    opts = ModelOptions(**spec["model"])
-    ds = np.round(np.arange(0, 1.2001, 0.005), 3)
-    tons = np.array([solve(net, Policy("first_deliverer", tau, d, 0.0), opts).total_t for d in ds])
-    g = net.gens.set_index("name")
-    c_ca = g.loc["CA gas", "cost"] + tau * g.loc["CA gas", "co2_rate"]
-    fig, ax = F.new("Toy example: how the default rate decides an import",
-                    f"Cost of one more MWh for California, carbon price ${tau:.0f}/t. "
-                    "California imports when an import costs less than its own gas.")
-    fig.subplots_adjust(right=0.79)
-    edges = [0.0] + [float(ds[i]) for i in range(1, len(ds)) if abs(tons[i] - tons[i - 1]) > 1e-6] + [1.2]
-    notes = {68: "Imports old gas\nand coal\n68 t (leakage)", 64: "Imports coal only\n64 t (same as no policy)",
-             40: "No imports\n40 t (best possible)"}
-    for k, (lo, hi) in enumerate(zip(edges[:-1], edges[1:])):
-        t = tons[np.searchsorted(ds, (lo + hi) / 2)]
-        if k % 2 == 0:
-            ax.axvspan(lo, hi, color=WASH, lw=0, zorder=0)
-        ax.text((lo + hi) / 2, 0.97, notes.get(int(round(t)), f"{t:.0f} t"), transform=ax.get_xaxis_transform(),
-                ha="center", va="top", fontsize=10, color=INK, linespacing=1.4)
-    d = np.linspace(0, 1.2, 50)
-    series = [("California gas", f"${c_ca:.0f}", np.full_like(d, c_ca), GROUP_COLORS["Gas CC"])]
-    for name, group in [("WEST old gas", "Gas peaker & steam"), ("WEST coal", "Coal")]:
-        c = g.loc[name, "cost"]
-        series.append((f"Imported {name.split(' ', 1)[1]}", f"${c:.0f} + {tau:.0f}d", c + tau * d,
-                       GROUP_COLORS[group]))
-    for label, formula, y, col in series:
-        ax.plot(d, y, color=col, lw=2.6, zorder=3)
-        ax.text(1.215, y[-1], f"{label}\n{formula}", fontsize=10, color=INK, va="center", ha="left",
-                linespacing=1.3, clip_on=False)
-    for x in edges[1:-1]:
-        ax.axvline(x, color=INK2, lw=1, ls=(0, (2, 2)), zorder=1)
-        ax.text(x, 0.02, f" {x:.2f}", transform=ax.get_xaxis_transform(), fontsize=10, color=INK2)
-    ax.axvline(0.428, ymax=0.8, color=INK, lw=1.2, zorder=1)
-    ax.text(0.428, 0.78, " today: 0.428", transform=ax.get_xaxis_transform(), fontsize=10, color=INK, va="top")
-    ax.set_xlim(0, 1.2)
-    ax.set_ylim(0, 115)
-    ax.set_xlabel("Default rate d (t CO₂/MWh)")
-    ax.set_ylabel("$ per MWh delivered to California")
-    return F.save(fig, "V2_toy_default_rate", "Hand-checkable example (docs/MATH.md §5); every band comes from "
-                  "solving our model.")
-
-
-# ---------------------------------------------------------------------------
-# V4, V5: two headline results, one simple picture each (from the run's sweep table)
+# V5: reshuffling vs. the default rate (from the run's sweep table)
 # ---------------------------------------------------------------------------
 def _sweep(tau):
     s = pd.read_csv(RUN / "tables" / "default_rate_sweep.csv")
     return s[s["tau"] == tau]
 
 
-def v4_best_rate(F, tau, d0, band):
-    s = _sweep(tau)
-    z = s[s["phi"] == 0].sort_values("d")
-    extra = (z["social_cost_usd"] - z["social_cost_usd"].min()) / 1e6
-    at = dict(zip(z["d"].round(3), extra))
-    fig, ax = F.new("Extra cost of each default rate (carbon damage at $50/t)",
-                    "Social cost above the best choice, $ million per year. No reshuffling.")
-    ax.step(z["d"], extra, where="post", color=SLOTS[1], lw=2.6, zorder=3)
-    best = z["d"].iloc[int(np.argmin(extra.to_numpy()))]
-    marks = [(best, None, None), (d0, f"best ({best:.2f}) and today ({d0:g}): ≈ $0", (-80, 110)),
-             (band[0], "+20%", (40, 55)), (band[1], "+50%", (60, 35))]
-    for x, label, off in marks:
-        y = at.get(round(x, 3), np.interp(x, z["d"], extra))
-        ax.plot([x], [y], "o", ms=9, color=SLOTS[1], mec=SURFACE, mew=2, zorder=4)
-        if label:
-            text = label if "≈" in label else f"{label}: +${y:,.0f}M"
-            ax.annotate(text, (x, y), xytext=off, textcoords="offset points", ha="center", fontsize=11,
-                        color=INK, arrowprops=dict(arrowstyle="-", color=AXIS, lw=0.8))
-    ax.set_xlim(0, 1.2)
-    ax.set_ylim(0, extra.max() * 1.18)
-    ax.set_xlabel("Default rate d (t CO₂/MWh)")
-    ax.set_ylabel("$ million per year")
-    return F.save(fig, "V4_best_rate", "2023 data, carbon price $33/t.")
-
-
 def v5_stakes(F, tau, d0, band):
     s = _sweep(tau).assign(d=lambda x: x["d"].round(3))
     tons = {(r.phi, r.d): r.total_t for r in s.itertuples()}
     base = tons[(0.0, d0)]
-    rows = [("Raise default rate 20% (0.514)", tons[(0.0, band[0])] - base),
-            ("Raise default rate 50% (0.642)", tons[(0.0, band[1])] - base),
-            ("Allow half the clean power to be reshuffled", tons[(0.5, d0)] - base),
-            ("Allow all of it to be reshuffled", tons[(1.0, d0)] - base)]
-    fig, ax = F.new("Change in Western emissions, compared with today’s rule",
+    rows = [(f"d = {band[0]:g} (+20%), φ = 0", tons[(0.0, band[0])] - base),
+            (f"d = {band[1]:g} (+50%), φ = 0", tons[(0.0, band[1])] - base),
+            (f"d = {d0:g}, φ = 0.5", tons[(0.5, d0)] - base),
+            (f"d = {d0:g}, φ = 1", tons[(1.0, d0)] - base)]
+    fig, ax = F.new(f"Change in Western emissions compared with today’s rule (d = {d0:g}, φ = 0)",
                     "Million tons of CO₂ per year. Positive = more emissions.")
-    fig.subplots_adjust(left=0.40)
+    fig.subplots_adjust(left=0.27)
     ys = np.arange(len(rows))[::-1]
     for y, (label, v) in zip(ys, rows):
         ax.barh(y, v / 1e6, height=0.55, color=SLOTS[1], zorder=3)
@@ -261,7 +182,7 @@ def v5_stakes(F, tau, d0, band):
 def v6_carbon_value(F, d0, band, headline=50):
     """Best d against the value of CO2 damage, read from each run's exact envelope (phi = 0)."""
     fig, ax = F.new("Best default rate vs. value of carbon damage",
-                    f"No reshuffling. Shaded: EPA’s 2023 estimate (${EPA_SCC[0]}–{EPA_SCC[1]} per ton).")
+                    f"φ = 0. Shaded: EPA’s 2023 estimate (${EPA_SCC[0]}–{EPA_SCC[1]} per ton).")
     fig.subplots_adjust(right=0.85)
     ax.axvspan(*EPA_SCC, color=WASH, lw=0, zorder=0)
     ax.text(sum(EPA_SCC) / 2, 0.97, "EPA", transform=ax.get_xaxis_transform(), ha="center", va="top",
@@ -288,7 +209,7 @@ def v6_carbon_value(F, d0, band, headline=50):
     ax.set_xlim(0, 300)
     ax.set_ylim(0.3, 0.75)
     ax.set_xlabel("Value of CO₂ damage ($ per ton)")
-    ax.set_ylabel("Best default rate (t CO₂/MWh)")
+    ax.set_ylabel("Best default rate d* (t CO₂/MWh)")
     return F.save(fig, "V6_carbon_value", "Each year at its own carbon price ($33/t in 2023, $28/t in 2022).")
 
 
@@ -300,17 +221,17 @@ def v7_claimed_vs_real(F, tau):
     if "tau" in t:
         t = t[t["tau"] == tau]
     t = t.set_index("id")
-    rows = [("ca_only", "Charge only California’s plants\n(imports pay nothing)"),
-            ("first_deliverer_d0p428_phi0", "Today’s rule: charge imports too\n(importers play it straight)"),
-            ("first_deliverer_d0p428_phi1", "Today’s rule, but importers\nrelabel clean power on paper"),
-            ("west_wide", "Charge every plant in the West\n(the ideal)")]
+    rows = [("ca_only", "Only California plants taxed"),
+            ("first_deliverer_d0p428_phi0", "First deliverer, φ = 0"),
+            ("first_deliverer_d0p428_phi1", "First deliverer, φ = 1"),
+            ("west_wide", "West-wide price")]
     fig, ax = F.new("Claimed vs. real emission cuts",
                     "Cut in emissions compared with no policy, million tons of CO₂ per year. "
                     "Below zero means emissions went up.")
-    fig.subplots_adjust(left=0.36, right=0.95)
+    fig.subplots_adjust(left=0.30, right=0.95)
     ys = np.arange(len(rows))[::-1] * 1.0
     hgt = 0.36
-    series = [("claimed_reduction_t", "What California’s records claim", SLOTS[0], hgt / 2),
+    series = [("claimed_reduction_t", "What California’s books claim", SLOTS[0], hgt / 2),
               ("real_reduction_t", "What actually happened", SLOTS[1], -hgt / 2)]
     for col, name, color, dy in series:
         for y, (rid, _) in zip(ys, rows):
@@ -335,10 +256,9 @@ def main() -> None:
     tech_group_check(net.gens["tech"].unique())
     F = PaperFigures(OUT, cfg, net.label or "Calibrated data (2023)", "", days=net.days)
     band = tuple(cfg["policy"]["carb_band"])
-    paths = [v1_network(F, net, res),
-             v4_best_rate(F, pol.tau, pol.default_rate, band), v5_stakes(F, pol.tau, pol.default_rate, band),
+    paths = [v1_network(F, net, res), v5_stakes(F, pol.tau, pol.default_rate, band),
              v6_carbon_value(F, pol.default_rate, band, int(cfg["policy"]["social_cost_of_carbon"])),
-             v7_claimed_vs_real(F, pol.tau), v2_toy(F)]
+             v7_claimed_vs_real(F, pol.tau)]
     print(f"main case: total {res.total_t / 1e6:.2f} Mt/yr")
     for p in paths:
         print(p.relative_to(ROOT).as_posix())
